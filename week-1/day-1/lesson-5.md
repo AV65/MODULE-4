@@ -1,4 +1,4 @@
-# Lesson 6 - Using `require` and `module.exports` in Node.js
+# Lesson 5 - Using `require` and `module.exports` in Node.js
 
 ## Learning Objectives
 

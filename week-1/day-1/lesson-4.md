@@ -1,4 +1,4 @@
-# Lesson 2 - What is Node.js?
+# Lesson 4 - What is Node.js?
 
 ## Learning Objectives
 

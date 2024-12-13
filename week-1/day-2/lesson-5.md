@@ -1,240 +1,183 @@
-# Lesson 4 - Fetching API Data with `useEffect`, Handling Loading State, and Error Handling ⚛️
+# Lesson 5 - Using `express.Router()` in Express.js
 
 ## Learning Objectives
 
-- Learn how to fetch data from an API using the `useEffect` hook.
-- Understand how to show a **loading** message while data is being fetched.
-- Handle errors in data fetching using `if (!response.ok)` and `try/catch` blocks.
+- Understand the purpose and advantages of using `express.Router()` in Express.js.
+- Learn how to create and use `express.Router()` for modularizing routes.
+- Explore step-by-step examples with explanations of all code used.
 
 ---
 
-### Introduction to Fetching Data with `useEffect`
+## What is `express.Router()`?
 
-The `useEffect` hook is commonly used to perform **side effects**, including fetching data from external APIs. When we make API requests, it’s important to account for three main states:
+`express.Router()` is a feature in Express.js that helps organize your application’s routes into modular, manageable, and reusable components. It allows you to define route handlers in separate files or sections and combine them in the main application. This approach is especially useful in large-scale applications.
 
-1. **Loading**: While the data is being fetched.
-2. **Success**: Once the data has been successfully fetched.
-3. **Error**: If there is an issue with the request.
-
-In this lesson, we’ll learn how to manage these states in a React component using `useEffect`.
+Think of `express.Router()` as a mini version of an Express app that you can use to group related routes and middleware together.
 
 ---
 
-### 1. Fetching API Data with `useEffect`
+## Why Use `express.Router()`?
 
-Let’s begin with a basic example of fetching data from an API. We will simulate fetching user data and display it in our component.
+- **Code Organization**: Helps separate routes into multiple files, keeping the codebase clean and modular.
+- **Reusability**: Makes it easier to reuse route logic across different parts of an application.
+- **Middleware Management**: Middleware specific to a group of routes can be applied directly to the `Router` object.
 
-#### Code Example:
+---
 
-```jsx
-import React, { useState, useEffect } from 'react';
+## Step-by-Step Guide to Using `express.Router()`
 
-function UserDataComponent() {
-  const [userData, setUserData] = useState(null);  // State to hold user data
-  const [loading, setLoading] = useState(true);    // State to track loading status
-  const [error, setError] = useState(null);        // State to hold error messages
+Let’s walk through creating and using `express.Router()` to handle user-related routes.
 
-  useEffect(() => {
-    // Fetching data using the fetch API
-    fetch('https://jsonplaceholder.typicode.com/users/1')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Network response was not ok');
-        }
-        return response.json();
-      })
-      .then(data => {
-        setUserData(data);   // Set the fetched data to state
-        setLoading(false);   // Set loading to false once data is fetched
-      })
-      .catch(error => {
-        setError(error.message);  // Set error message if fetch fails
-        setLoading(false);        // Set loading to false if there's an error
-      });
-  }, []);  // Empty dependency array ensures this effect runs once when the component mounts
+### **Directory Structure**
 
-  if (loading) {
-    return <p>Loading...</p>;  // Display a loading message while data is being fetched
-  }
+Here’s a sample structure for an Express application:
 
-  if (error) {
-    return <p>Error: {error}</p>;  // Display error message if there is an issue
-  }
-
-  return (
-    <div>
-      {userData && (
-        <div>
-          <h2>User Information:</h2>
-          <p>Name: {userData.name}</p>
-          <p>Email: {userData.email}</p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-export default UserDataComponent;
+```
+my-express-app/
+│
+├── routes/
+│   └── userRoutes.js
+├── server.js
+└── package.json
 ```
 
----
+### **1. Main File (server.js)**
 
-#### Resulting Output:
+This is the entry point for the application. It sets up the server and integrates the `userRoutes`.
 
-- **Loading State**: While the API request is being processed, "Loading..." will be displayed.
-- **Success State**: Once the data is successfully fetched, the user’s name and email will be displayed.
-- **Error State**: If there is an issue with the API request, an error message will appear.
+#### Code:
 
----
+```javascript
+// Import required modules
+const express = require('express');
+const userRoutes = require('./routes/userRoutes'); // Import the user routes
 
-### Code Explanation:
+// Initialize the app
+const app = express();
 
-1. **State Management**:
-   - **`userData`**: Holds the data returned from the API.
-   - **`loading`**: Tracks whether the data is still being fetched.
-   - **`error`**: Stores any error messages if the request fails.
+// Middleware to parse JSON
+app.use(express.json());
 
-2. **`useEffect(() => { ... }, []);`**:
-   - The `useEffect` hook is used to fetch data when the component mounts. The empty dependency array `[]` ensures the effect only runs once, when the component is first rendered.
+// Use the userRoutes for routes starting with '/users'
+app.use('/users', userRoutes);
 
-3. **`fetch('https://jsonplaceholder.typicode.com/users/1')`**:
-   - We use the `fetch` API to request user data. The API returns user information in JSON format.
-
-4. **Handling API Response**:
-   - **`if (!response.ok)`**: This checks if the response status is not in the 200-299 range (i.e., the request failed). If the response is not ok, we throw an error.
-   - **`throw new Error('Network response was not ok')`**: If there’s an issue with the API request, this creates an error that we handle in the `.catch()` block.
-   
-5. **Managing States**:
-   - **`setUserData(data)`**: This sets the fetched user data into the `userData` state.
-   - **`setLoading(false)`**: Whether the request is successful or fails, we update the `loading` state to `false` so that the "Loading..." message disappears.
-   - **`setError(error.message)`**: If an error occurs during the request, we set the error message to `error`.
-
-6. **Conditional Rendering**:
-   - If `loading` is `true`, the component renders "Loading...".
-   - If `error` contains a message, the component renders the error message.
-   - If `userData` exists (i.e., data has been fetched), the component renders the user information.
-
----
-
-### 2. Displaying a Loading Message using `&&` Operator
-
-In React, you can use the `&&` operator for **conditional rendering**. If the expression before `&&` is `true`, the JSX after `&&` will be rendered.
-
-#### Code Example:
-
-```jsx
-function UserDataComponent() {
-  const [userData, setUserData] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-
-  useEffect(() => {
-    fetch('https://jsonplaceholder.typicode.com/users/1')
-      .then(response => {
-        if (!response.ok) {
-          throw new Error('Failed to fetch user data');
-        }
-        return response.json();
-      })
-      .then(data => {
-        setUserData(data);
-        setLoading(false);
-      })
-      .catch(error => {
-        setError(error.message);
-        setLoading(false);
-      });
-  }, []);
-
-  return (
-    <div>
-      {loading && <p>Loading...</p>}    {/* Loading message */}
-      {error && <p>Error: {error}</p>}   {/* Error message */}
-      {userData && (
-        <div>
-          <h2>User Information:</h2>
-          <p>Name: {userData.name}</p>
-          <p>Email: {userData.email}</p>
-        </div>
-      )}
-    </div>
-  );
-}
+// Start the server
+app.listen(3000, () => {
+  console.log('Server is running on port 3000');
+});
 ```
 
+#### Explanation:
+
+1. **`const express = require('express');`**  
+   - Imports the Express library to set up the application.
+
+2. **`const userRoutes = require('./routes/userRoutes');`**  
+   - Imports the routes defined in `userRoutes.js`.
+
+3. **`app.use(express.json());`**  
+   - Adds middleware to parse incoming JSON requests.
+
+4. **`app.use('/users', userRoutes);`**  
+   - Mounts the `userRoutes` router under the `/users` path. All routes in `userRoutes` will now be prefixed with `/users`.
+
+5. **`app.listen(3000, ...);`**  
+   - Starts the server and listens for incoming requests on port 3000.
+
 ---
 
-#### Code Explanation:
+### **2. Router File (routes/userRoutes.js)**
 
-1. **`{loading && <p>Loading...</p>}`**:
-   - If `loading` is `true`, the "Loading..." message will be rendered.
+This file contains all user-related routes.
 
-2. **`{error && <p>Error: {error}</p>}`**:
-   - If `error` contains an error message, it will be rendered.
+#### Code:
 
-3. **`{userData && <div> ... </div>}`**:
-   - If `userData` exists (i.e., data has been successfully fetched), the user information will be displayed.
+```javascript
+// Import required modules
+const express = require('express');
 
----
+// Create a Router object
+const router = express.Router();
 
-### 3. Handling Errors with `if (!response.ok)` and `catch`
+// Define a route for getting all users
+router.get('/', (req, res) => {
+  res.send('List of users');
+});
 
-When making API requests, things can go wrong. We need to handle these situations gracefully. Here’s how we can do it:
+// Define a route for creating a user
+router.post('/', (req, res) => {
+  const newUser = req.body; // Access the request body
+  res.send(`User ${newUser.name} created successfully`);
+});
 
-#### Error Handling:
+// Define a route for getting a specific user by ID
+router.get('/:id', (req, res) => {
+  const userId = req.params.id; // Access the dynamic route parameter
+  res.send(`Details of user with ID: ${userId}`);
+});
 
-- **`if (!response.ok)`**: This checks if the HTTP response status is anything other than "success" (status 200-299). If so, we throw an error.
-- **`catch(error => { ... })`**: This block catches any errors thrown during the fetch operation and updates the error state.
-
-#### Example:
-
-```jsx
-useEffect(() => {
-  fetch('https://jsonplaceholder.typicode.com/users/1')
-    .then(response => {
-      if (!response.ok) {
-        throw new Error('Failed to fetch user data');
-      }
-      return response.json();
-    })
-    .then(data => {
-      setUserData(data);
-      setLoading(false);
-    })
-    .catch(error => {
-      setError(error.message);
-      setLoading(false);
-    });
-}, []);
+// Export the router
+module.exports = router;
 ```
 
+#### Explanation:
+
+1. **`const express = require('express');`**  
+   - Imports the Express library to use its routing capabilities.
+
+2. **`const router = express.Router();`**  
+   - Creates a new instance of a Router object.
+
+3. **`router.get('/', (req, res) => {...});`**  
+   - Defines a GET route at `/` (relative to `/users`). When accessed, it sends back a list of users.
+
+4. **`router.post('/', (req, res) => {...});`**  
+   - Defines a POST route at `/` (relative to `/users`). It reads data from the request body (`req.body`) and sends a success message.
+
+5. **`router.get('/:id', (req, res) => {...});`**  
+   - Defines a GET route with a dynamic parameter (`:id`). When accessed, it sends back the details of the user with the specified ID. 
+   - **`req.params.id`** retrieves the value of the `id` parameter in the route.
+
+6. **`module.exports = router;`**  
+   - Exports the router object so it can be used in `server.js`.
+
 ---
 
-### Conclusion
+## Running the Application
 
-In this lesson, we learned how to fetch data from an API using the `useEffect` hook, display a loading message while the data is being fetched, and handle errors gracefully using `if (!response.ok)` and `catch` blocks.
+1. **Start the Server**:  
+   Run the following command in your terminal:
+   ```bash
+   node server.js
+   ```
+
+2. **Access the Routes**:  
+   - **GET `/users`**: Returns "List of users".
+   - **POST `/users`**: Sends data in JSON format:
+     ```json
+     {
+       "name": "John Doe"
+     }
+     ```
+     Returns: `User John Doe created successfully`.
+   - **GET `/users/:id`**: Example: `/users/123`. Returns: `Details of user with ID: 123`.
 
 ---
 
-### Summary
+## Summary
 
-- Use `useEffect` to perform side effects like fetching API data.
-- Display a **loading** message while data is being fetched.
-- Handle errors with `if (!response.ok)` and `try/catch` blocks to provide feedback when something goes wrong.
-- Use the `&&` operator for simple conditional rendering based on state.
+- `express.Router()` is used to modularize and manage routes in Express applications.
+- It allows you to group related routes and apply middleware to specific route groups.
+- The `Router` object is exported and integrated into the main app using `app.use()`.
 
 ---
 
 ### Video Tutorial 📹
 
-Check out these video tutorials to learn more about fetching data with `useEffect`:
+Learn more about `express.Router()` with this detailed video:
 
-- [Fetching Data with useEffect](https://www.youtube.com/watch?v=qdCHEUaFhBk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=17)
-
-- [Conditional Loading Message](https://www.youtube.com/watch?v=qdCHEUaFhBk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=18)
-
-- [Handle Fetch Errors](https://www.youtube.com/watch?v=qdCHEUaFhBk&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=19)
+- [Express Router & API Routes](https://www.youtube.com/watch?v=Ll6knx7sFis&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=4)
 
 ---
 
-## Practice fetching data from your favorite APIs and handle loading and errors efficiently!!
+## Now, start experimenting Express Router in your projects to see how it can simplify your workflows! 🚀

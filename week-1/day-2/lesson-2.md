@@ -1,4 +1,4 @@
-# Lesson 1 - Understanding HTTP Methods and API Routes
+# Lesson 2 - Understanding HTTP Methods and API Routes
 
 ## Learning Objectives
 

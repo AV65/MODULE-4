@@ -1,221 +1,169 @@
-# Lesson 3 - Passing Data and Functions with Props in React 📦
+# Lesson 3 - Introduction to Express.js and Setting It Up
 
 ## Learning Objectives
 
-- Understand what **props** are in React and why they are important.
-- Learn how to pass data from one component to another using props.
-- Explore how to pass functions as props to handle events in child components.
-- Understand how to access props inside a component.
+- Understand what Express.js is and its role in building web applications.
+- Learn how to set up an Express.js project.
+- Understand the key features and advantages of using Express.js.
+- Explore how to write a basic Express.js application step-by-step, explaining each line of code.
 
 ---
 
-### Introduction to Props in React
+## What is Express.js?
 
-**Props** (short for "properties") are a way to pass data from one component to another in React. Props allow parent components to share information with child components, making components reusable and dynamic. Think of props as the way to give "input" to components.
+**Express.js** is a minimal and flexible web application framework for Node.js. It simplifies the process of building and managing web servers and APIs by providing a set of robust tools and middleware. Express.js helps you create routes, handle HTTP requests, and interact with databases easily.
 
-In this lesson, we will explore how to use props to pass data and functions between components.
+Think of Express.js as the "server side" framework that allows you to handle HTTP requests and responses, much like how a kitchen in a restaurant handles food orders and serves dishes.
 
 ---
 
-### 1. Passing Data with Props
+## Key Features of Express.js
 
-Props allow us to pass data from a **parent** component to a **child** component. The parent component sends data to the child, and the child can use this data in its rendering.
+- **Routing:** Express makes it easy to define routes that handle different types of HTTP requests (GET, POST, PUT, DELETE).
+- **Middleware Support:** Middleware functions allow you to modify the request or response objects, perform actions (like logging), and handle errors.
+- **Template Engines:** You can use template engines to render HTML dynamically.
+- **Simplifies Server Setup:** Express streamlines the process of creating and managing servers, making it quicker to build applications.
 
-#### Example:
+---
 
-```jsx
-import React from 'react';
+## How to Install Express.js
 
-// Child Component
-function Greeting(props) {
-  return <h1>Hello, {props.name}!</h1>;
-}
+To use Express.js, you need to install Node.js and npm (Node Package Manager) first. If you haven’t installed them, download and install them from [Node.js website](https://nodejs.org/).
 
-// Parent Component
-function App() {
-  return (
-    <div>
-      <Greeting name="John" /> {/* Passing 'John' as a prop */}
-    </div>
-  );
-}
+Once Node.js and npm are installed, follow these steps to install Express.js:
 
-export default App;
+1. **Create a new directory for your project** (Optional but recommended):
+   ```bash
+   mkdir my-express-app
+   cd my-express-app
+   ```
+
+2. **Initialize a new Node.js project**:
+   Run the following command in your terminal. This will create a `package.json` file for your project.
+   ```bash
+   npm init -y
+   ```
+
+3. **Install Express.js**:
+   Run the following command to install Express.js:
+   ```bash
+   npm install express
+   ```
+
+   This will add Express.js to the `node_modules` folder and update your `package.json` file with Express as a dependency.
+
+---
+
+## Step-by-Step Guide to Set Up an Express.js App
+
+Let’s now walk through the process of creating a simple Express.js server. We will explain each line of code to ensure you understand how it works.
+
+1. **Create a New File (`server.js`)**:  
+   Create a new file called `server.js` in your project directory. This will contain all the code for your server.
+
+2. **Import Express**:  
+   The first step is to import the Express module using `require`.
+   ```javascript
+   const express = require('express');
+   ```
+   - `require('express')` imports the Express library into your file. This gives you access to all the functions and features provided by Express.
+
+3. **Create an Express App**:  
+   Next, we create an instance of an Express application.
+   ```javascript
+   const app = express();
+   ```
+   - `express()` is a function that initializes an Express application. The `app` object will be used to define routes and handle HTTP requests.
+
+4. **Define a Route**:  
+   Let's define a route to handle HTTP GET requests. When a client accesses the root URL (`/`), the server will respond with a "Hello, World!" message.
+   ```javascript
+   app.get('/', (req, res) => {
+     res.send('Hello, World!');
+   });
+   ```
+   - `app.get('/')` defines a route for GET requests to the root URL (`/`). The callback function `(req, res)` takes two arguments:
+     - `req` (request): This object contains details about the incoming request (e.g., query parameters, headers).
+     - `res` (response): This object is used to send a response back to the client.
+   - `res.send('Hello, World!')`: This sends a "Hello, World!" message to the client in the HTTP response.
+
+5. **Start the Server**:  
+   Finally, we need to tell our Express app to listen for incoming requests on a specific port.
+   ```javascript
+   app.listen(3000, () => {
+     console.log('Server is running on port 3000');
+   });
+   ```
+   - `app.listen(3000)` tells the app to start listening on port `3000` for incoming requests.
+   - The callback function `() => { console.log('Server is running on port 3000'); }` logs a message to the console indicating that the server has started successfully.
+
+---
+
+## Full Example of the Express.js Server Code
+
+```javascript
+// Step 1: Import Express module
+const express = require('express');
+
+// Step 2: Create an Express application
+const app = express();
+
+// Step 3: Define a route for the root URL ('/')
+app.get('/', (req, res) => {
+  res.send('Hello, World!');
+});
+
+// Step 4: Start the server and listen on port 3000
+app.listen(3000, () => {
+  console.log('Server is running on port 3000');
+});
 ```
 
 ---
 
-**Resulting Output:** The child component will display "Hello, John!" in an `h1` element.
+## Running the Express.js App
+
+To run the app:
+
+1. In your terminal, navigate to the directory containing the `server.js` file.
+2. Run the following command:
+   ```bash
+   node server.js
+   ```
+   - This will start the server.
+3. Open your browser and go to `http://localhost:3000`.
+4. You should see "Hello, World!" displayed in your browser.
 
 ---
 
-### Code Explanation:
+## Why Use Express.js?
 
-1. **Child Component (`Greeting`)**:
-   - **`function Greeting(props)`**: The child component `Greeting` receives an argument called `props`. This contains the data passed from the parent component.
-   - **`{props.name}`**: We access the `name` prop using `props.name`. In this case, it outputs the value passed from the parent, which is "John".
-
-2. **Parent Component (`App`)**:
-   - **`<Greeting name="John" />`**: Here, we are passing a prop named `name` with the value `"John"` to the `Greeting` component.
+1. **Fast Development**: Express provides a straightforward way to set up routing, handle HTTP requests, and manage middleware, speeding up development.
+2. **Scalability**: Express is lightweight and can easily scale to handle large applications and complex use cases.
+3. **Flexibility**: You can use Express for both simple websites and complex APIs.
 
 ---
 
-### 2. Passing Multiple Props
+## Summary
 
-You can pass multiple props to a child component by simply adding more attributes.
-
-#### Example:
-
-```jsx
-import React from 'react';
-
-// Child Component
-function Greeting(props) {
-  return (
-    <h1>
-      Hello, {props.name}! You are {props.age} years old.
-    </h1>
-  );
-}
-
-// Parent Component
-function App() {
-  return (
-    <div>
-      <Greeting name="John" age={25} /> {/* Passing name and age as props */}
-    </div>
-  );
-}
-
-export default App;
-```
-
----
-
-**Resulting Output:** The child component will display "Hello, John! You are 25 years old."
-
----
-
-### Code Explanation:
-
-1. **`<Greeting name="John" age={25} />`**:
-   - We pass two props: `name` with the value `"John"` and `age` with the value `25`. 
-   - In the child component, we access `props.name` and `props.age` to display the message.
-
----
-
-### 3. Passing Functions as Props
-
-Props can also be used to pass **functions** from the parent component to the child component. This allows the child component to trigger actions defined in the parent component.
-
-#### Example:
-
-```jsx
-import React from 'react';
-
-// Child Component
-function ButtonComponent(props) {
-  return <button onClick={props.handleClick}>Click Me</button>;
-}
-
-// Parent Component
-function App() {
-  const handleClick = () => {
-    alert('Button clicked!');
-  };
-
-  return (
-    <div>
-      <ButtonComponent handleClick={handleClick} /> {/* Passing function as a prop */}
-    </div>
-  );
-}
-
-export default App;
-```
-
----
-
-**Resulting Output:** When you click the button, an alert will pop up with the message "Button clicked!"
-
----
-
-### Code Explanation:
-
-1. **Child Component (`ButtonComponent`)**:
-   - **`onClick={props.handleClick}`**: We attach the `handleClick` function (passed via props) to the button's `onClick` event. When the button is clicked, the function is executed.
-
-2. **Parent Component (`App`)**:
-   - **`const handleClick = () => { ... }`**: This is the function we want to execute when the button is clicked. It displays an alert.
-   - **`<ButtonComponent handleClick={handleClick} />`**: We pass the `handleClick` function as a prop to the `ButtonComponent`.
-
----
-
-### 4. Accessing Props with Destructuring
-
-Instead of using `props.name`, you can use **destructuring** to simplify the way you access props.
-
-#### Example:
-
-```jsx
-import React from 'react';
-
-// Child Component with destructuring
-function Greeting({ name, age }) {
-  return (
-    <h1>
-      Hello, {name}! You are {age} years old.
-    </h1>
-  );
-}
-
-// Parent Component
-function App() {
-  return (
-    <div>
-      <Greeting name="John" age={25} /> {/* Passing props */}
-    </div>
-  );
-}
-
-export default App;
-```
-
----
-
-### Code Explanation:
-
-1. **`function Greeting({ name, age })`**:
-   - Here, instead of using `props.name` and `props.age`, we use **destructuring** to directly extract the `name` and `age` props, making the code shorter and cleaner.
-
----
-
-### Conclusion
-
-In this lesson, we learned how to use **props** to pass data and functions between components in React. Props allow parent components to send data and trigger functions in child components, making our components more reusable and dynamic.
-
----
-
-### Summary:
-
-- **Props** are used to pass data and functions from parent to child components.
-- Props make components reusable by allowing us to customize them with different data.
-- You can pass **multiple props** by simply adding more attributes.
-- **Functions** can also be passed as props to allow child components to trigger actions in the parent.
-- You can use **destructuring** to simplify how you access props inside components.
+- **Express.js** is a minimal and flexible web framework for building web applications and APIs.
+- To install Express, first install Node.js, create a project directory, and run `npm install express`.
+- In the `server.js` file, you define routes using methods like `app.get()`, `app.post()`, etc., to handle HTTP requests.
+- Express simplifies building web servers by providing an easy-to-use framework with a wide range of features.
 
 ---
 
 ### Video Tutorial 📹
 
-Check out these video tutorials to learn more about props in React:
+Watch this tutorial to learn more about Express.js:
 
-- [Props](https://www.youtube.com/watch?v=PHaECbrKgs0&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=11)
+- [Creating an Express App](https://www.youtube.com/watch?v=7uXKyRFTlWA&list=PL4cUxeGkcC9jBcybHMTIia56aV21o2cZ8&index=4)
 
-- [Reusing Components with Props](https://www.youtube.com/watch?v=PHaECbrKgs0&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=12)
+For real-world applications, you will be creating an Express app as part of a Full-Stack application. Our curriculum is centered around the MERN (MongoDB, Express, React, Node) stack for Full-Stack development. To support your learning, two video tutorials are provided below, which will guide you through the MERN stack and demonstrate how to use environment variables when creating an Express app.
 
-- [Functions as Props](https://www.youtube.com/watch?v=PHaECbrKgs0&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=13)
+- [What is the MERN Stack?](https://www.youtube.com/watch?v=98BzS5Oz5E4&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=1)
+- [Express App Setup](https://www.youtube.com/watch?v=8DploTqLstE&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=2)
 
---- 
+---
 
-## Experiment with props to make your components more dynamic! Happy coding! 👩‍💻👨‍💻
+## Now, start building your first Express.js server and explore the framework further! 🚀
