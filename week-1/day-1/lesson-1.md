@@ -117,4 +117,4 @@ Watch this tutorial by Codecademy to learn more about what backend is:
 - Key backend components include servers, databases, APIs, and security mechanisms.
 - Technologies such as Node.js, Express, and MongoDB provide powerful tools for creating efficient and scalable backends.
 
-In the upcoming lessons, we will dive deeper into setting up and building backend systems using these technologies. Stay tuned!
+## Happy coding! 👩‍💻👨‍💻

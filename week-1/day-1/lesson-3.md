@@ -115,4 +115,4 @@ Watch this tutorial to learn more about MongoDB:
 - It is highly scalable, fast, and integrates seamlessly with backend frameworks.
 - We will use **MongoDB Atlas** for our projects, eliminating the need for local installations.
 
-In the next lesson, we’ll walk through setting up a MongoDB Atlas account and creating your first database. Stay tuned!
+## Happy coding! 👩‍💻👨‍💻

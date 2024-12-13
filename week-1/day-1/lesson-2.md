@@ -137,4 +137,4 @@ Watch this video to learn more about databases:
 - **NoSQL Databases** are flexible and scalable, suitable for unstructured or dynamic data.
 - Understanding when to use SQL vs. NoSQL helps you design efficient and scalable applications.
 
-In the next lesson, we’ll set up a MongoDB database and connect it to a Node.js application. Stay tuned!
+## Happy coding! 👩‍💻👨‍💻
