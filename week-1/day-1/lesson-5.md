@@ -1,258 +1,129 @@
-# Lesson 5 - Styling a React App 🎨
+# Lesson 6 - Using `require` and `module.exports` in Node.js
 
 ## Learning Objectives
 
-- Understand different ways to add styles to a React application.
-- Learn how to use inline styles in React.
-- Learn how to use CSS classes and external stylesheets in a React application.
-- Understand CSS Modules and how they provide scoped styling in React.
+- Understand the purpose of the `require` function in Node.js.
+- Learn how to use `module.exports` to export code for reuse.
+- Explore examples of using `module.exports` with simple, clear examples.
+- Build confidence in applying these concepts to real-world applications.
 
 ---
 
-### Introduction to Styling in React
+## Introduction to `require` and `module.exports`
 
-In React, you can style components in several ways to create visually appealing user interfaces. Since React allows us to break the UI into reusable components, styling these components consistently is crucial for building polished and professional applications.
+In Node.js, **`require`** is used to bring code from another file or module into your current file. This helps keep your code organized by splitting it into smaller, manageable pieces.
 
-React offers different options for styling:
-
-1. **Inline Styles** – Defining styles directly within the component.
-2. **CSS Classes (Prefered)** – Using external stylesheets and class names for styling.
-3. **CSS Modules** – Scoped CSS for avoiding conflicts in large applications.
-4. **Styled Components** – A third-party library that combines styling and JavaScript logic.
+**`module.exports`** lets you share your code with other files. It’s like saying, "Here’s the code I want to make available for others to use."
 
 ---
 
-### 1. Inline Styles
+## Step-by-Step Example with Explanations
 
-Inline styles in React are defined using an object, where the properties are written in camelCase instead of hyphenated CSS syntax.
+### 1. Exporting and Importing a Single Function
 
-#### Example:
+#### Step 1: Create a `greet.js` file  
+This file will have a simple function to say hello.
 
-```jsx
-import React from 'react';
-
-function InlineStyledComponent() {
-  const containerStyle = {
-    padding: '20px',
-    backgroundColor: 'lightblue',
-    textAlign: 'center',
-  };
-
-  const textStyle = {
-    color: 'white',
-    fontSize: '24px',
-    fontWeight: 'bold',
-  };
-
-  return (
-    <div style={containerStyle}>
-      <p style={textStyle}>This is an inline styled component!</p>
-    </div>
-  );
+```javascript
+// greet.js
+function sayHello(name) {
+  console.log(`Hello, ${name}!`);
 }
 
-export default InlineStyledComponent;
+// Make this function available for other files
+module.exports = sayHello;
 ```
 
----
+**Explanation:**
 
-### Code Explanation:
-
-1. **`const containerStyle = { ... };`**:
-   - We define the styles for the container as a JavaScript object, using camelCase for CSS properties like `backgroundColor` and `textAlign`.
-
-2. **`<div style={containerStyle}>`**:
-   - The `style` attribute is used directly on the element, and we pass the `containerStyle` object.
-
-3. **`<p style={textStyle}>`**:
-   - Similarly, we style the text by passing another style object, `textStyle`.
+- `function sayHello(name)`: A function that takes a `name` and prints a greeting.
+- `module.exports = sayHello`: This tells Node.js to make the `sayHello` function available for other files to use.
 
 ---
 
-### 2. CSS Classes (Prefered)
+#### Step 2: Use the `greet.js` function in another file  
 
-A more common way to style React applications is by using external stylesheets and CSS class names. This allows for better separation of concerns and keeps the styles more maintainable.
+Create another file, `app.js`, and use the `sayHello` function.
 
-#### Example:
+```javascript
+// app.js
+const sayHello = require('./greet'); // Import the function from greet.js
 
-**App.css** (External CSS file)
-
-```css
-.container {
-  padding: 20px;
-  background-color: lightcoral;
-  text-align: center;
-}
-
-.text {
-  color: white;
-  font-size: 24px;
-  font-weight: bold;
-}
+sayHello('Alice'); // Call the function with a name
 ```
 
-**App.js** (React Component)
+**Explanation:**
 
-```jsx
-import React from 'react';
-import './App.css'; // Importing external CSS
+- `const sayHello = require('./greet');`: This brings the `sayHello` function from `greet.js` into the current file.
+- `sayHello('Alice');`: Calls the imported function and prints "Hello, Alice!".
 
-function CSSStyledComponent() {
-  return (
-    <div className="container">
-      <p className="text">This is a CSS class styled component!</p>
-    </div>
-  );
+---
+
+### 2. Exporting and Importing Multiple Functions
+
+Let’s create a file that contains multiple operations, like adding and subtracting numbers.
+
+#### Step 1: Create a `math.js` file  
+
+```javascript
+// math.js
+function add(a, b) {
+  return a + b;
 }
 
-export default CSSStyledComponent;
+function subtract(a, b) {
+  return a - b;
+}
+
+// Export both functions
+module.exports = { add, subtract };
 ```
 
----
+**Explanation:**
 
-### Code Explanation:
-
-1. **`import './App.css';`**:
-   - We import the external CSS file into the React component so that we can apply the styles defined in the file.
-
-2. **`<div className="container">`**:
-   - In React, we use `className` (instead of `class` in HTML) to apply CSS classes to elements.
-
-3. **`<p className="text">`**:
-   - The `text` class is applied to style the paragraph element.
+- `function add(a, b)` and `function subtract(a, b)`: Two simple functions to add or subtract numbers.
+- `module.exports = { add, subtract };`: This exports both functions in an object so they can be used elsewhere.
 
 ---
 
-### 3. CSS Modules
+#### Step 2: Use the `math.js` functions in another file  
 
-CSS Modules allow for scoped styling by ensuring that class names are locally scoped to the component. This prevents styling conflicts in large applications.
+```javascript
+// app.js
+const math = require('./math'); // Import the functions from math.js
 
-#### Example:
-
-**App.module.css** (CSS Module)
-
-```css
-.container {
-  padding: 20px;
-  background-color: lightgreen;
-  text-align: center;
-}
-
-.text {
-  color: black;
-  font-size: 24px;
-  font-weight: bold;
-}
+console.log(math.add(2, 3)); // Prints: 5
+console.log(math.subtract(5, 3)); // Prints: 2
 ```
 
-**App.js** (React Component using CSS Modules)
+**Explanation:**
 
-```jsx
-import React from 'react';
-import styles from './App.module.css'; // Importing CSS Module
-
-function CSSModuleComponent() {
-  return (
-    <div className={styles.container}>
-      <p className={styles.text}>This is a CSS Module styled component!</p>
-    </div>
-  );
-}
-
-export default CSSModuleComponent;
-```
+- `const math = require('./math');`: Imports the `add` and `subtract` functions as an object.
+- `math.add(2, 3)` and `math.subtract(5, 3)`: Calls the imported functions.
 
 ---
 
-### Code Explanation:
+## Why Use `require` and `module.exports`?
 
-1. **`import styles from './App.module.css';`**:
-   - We import the styles from the CSS module file as an object (`styles`), which contains the locally scoped class names.
-
-2. **`<div className={styles.container}>`**:
-   - We access the scoped class names from the `styles` object and apply them to the elements.
-
-3. **CSS Modules** automatically generate unique class names, ensuring no name clashes between different components.
+1. **Keep Code Organized**: Split your code into smaller files, each focusing on a specific task.
+2. **Reusable Code**: Write a function once and use it in multiple places.
+3. **Team Collaboration**: Makes it easier for teams to work on different parts of a project.
 
 ---
 
-### 4. Styled Components
+### Summary  
 
-Styled Components is a popular library that allows you to define component-level styles in your JavaScript files, using tagged template literals. This combines the styling and logic within the component and avoids the need for separate CSS files.
-
-#### Example:
-
-```jsx
-import React from 'react';
-import styled from 'styled-components'; // Importing the styled-components library
-
-const Container = styled.div`
-  padding: 20px;
-  background-color: lightsalmon;
-  text-align: center;
-`;
-
-const Text = styled.p`
-  color: white;
-  font-size: 24px;
-  font-weight: bold;
-`;
-
-function StyledComponent() {
-  return (
-    <Container>
-      <Text>This is a styled component!</Text>
-    </Container>
-  );
-}
-
-export default StyledComponent;
-```
+- **`require`**: Used to import modules or files into your code.
+- **`module.exports`**: Used to export code for reuse in other files.
+- Breaking code into smaller files improves organization and makes it easier to manage.
 
 ---
 
-### Code Explanation:
+### Video Tutorial 📹  
 
-1. **`import styled from 'styled-components';`**:
-   - We import the `styled-components` library, which allows us to create styled components using JavaScript.
+Watch this tutorial to learn more:  
+- [Node.js Modules and Require()](https://www.youtube.com/watch?v=xHLd36QoS4k&list=PL4cUxeGkcC9gcy9lrvMJ75z9maRw4byYp&index=6)  
 
-2. **`const Container = styled.div`**:
-   - We define a `Container` styled component by calling `styled.div` and passing a template literal with the styles.
+---  
 
-3. **`<Container>`**:
-   - The `Container` styled component behaves just like a regular React component but comes with built-in styles.
-
-4. **`<Text>`**:
-   - Similarly, we create a `Text` styled component for the paragraph.
-
----
-
-### Conclusion
-
-In this lesson, we explored four different ways to add styles to a React application:
-
-1. **Inline Styles** – Styling directly inside the component using a style object.
-2. **CSS Classes** – Using external stylesheets and applying class names to elements.
-3. **CSS Modules** – Scoped styling using CSS modules to prevent name conflicts.
-4. **Styled Components** – A third-party library that combines styling with component logic.
-
----
-
-### Summary:
-
-- Inline styles are useful for small components but are not recommended for large-scale applications.
-- CSS classes and external stylesheets are widely used and help maintain a clean separation of concerns.
-- CSS Modules are great for large projects where you want to avoid global class name conflicts.
-- Styled Components provide a modern and flexible way to style React components while keeping styles scoped and modular.
-
----
-
-### Video Tutorial 📹
-
-Watch this tutorials to learn more about styling in React:
-
-- [Adding Styles in React](https://www.youtube.com/watch?v=NbTrGcz4DW8&list=PL4cUxeGkcC9gZD-Tvwfod2gaISzfRiP9d&index=6)
-
----
-
-## Keep practicing and experimenting with different styling techniques to find what works best for your React projects! Happy coding! 👩‍💻👨‍💻
+## Practice exporting and importing modules to build well-structured applications! 🚀
