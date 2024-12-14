@@ -1,57 +1,218 @@
+# Lesson 3 - Understanding Controllers in Express.js
 
-# Project: Startup Website I (Responsive)
+---
 
-## Sneak Peek: Build a Startup Website
+## **Learning Objectives**
 
-<div style="text-align:center;">
-    <img src="/assets/startup_banner.png" alt="Recipe Website" style="width:60%;">
-</div>
+By the end of this lesson, you will:
+- Understand what controllers are and why they are used.
+- Learn how to create and use controllers in an Express.js application.
+- Explore the concept of separating concerns in application development.
+- Write a complete controller for managing user-related operations, explaining each line of code.
 
-## Learning Objectives
+---
 
-- Build a responsive website using React with mobile-first approach.
-- Learn how to use components and hooks
-- Learn how to design a website with animation using Framer Motion.
-- Make professional commits using Git and GitHub.
-- Create a Pull Request following best practices.
+## **What are Controllers?**
 
-## Description
+In Express.js, **controllers** are functions or modules that contain the logic for handling specific HTTP requests and responses. They serve as a bridge between the routes and the database or business logic of the application. 
 
-Your startup website project is an opportunity to showcase your ability to build a responsive website from scratch using React with a mobile-first approach. This project will help you demonstrate your skills in using React concepts like useState, useNavigate, React-Router-DOM etc
+**Why use controllers?**
+- **Separation of concerns**: Keeps route definitions and logic separate for better organization.
+- **Reusability**: Allows the same controller to be used across multiple routes.
+- **Maintainability**: Makes the application easier to read, test, and maintain.
 
-By following the Figma design provided, you will create a startup website that looks exactly like the template. This will include creating the mobile version first, and later expanding to a desktop version. Kindly note that the website has 4 pages. They are:
- 1. 1440 (Homepage)
- 2. 1441 (Portfolio)
- 3. 1442 (Our Services)
- 4. 1443 (Contact Us)
+---
 
- For this project, you are expected to design the mobile and desktop view of the HOMEPAGE and the PORTFOLIO pages ONLY
+### **Step-by-Step Example**
 
-## Figma Design Template
+We’ll create a controller to handle operations for a `User` model.
 
-We have provided a Figma design template for your startup website. Please follow this design precisely to ensure consistency and accuracy. 
+---
 
-- **[Startup Website - Mobile & Desktop Version (Responsive)](https://www.figma.com/design/2ZlMLgNZXAhyBVOhOrYQ9o/Responsive-Startup-Website-(Community)?node-id=0-1&node-type=canvas&t=CmSLMp240WNuUFhJ-0)**
+#### **1. Folder Structure**
+Ensure your project is organized as follows:
 
+```
+project-folder/
+│
+├── controllers/
+│   └── userController.js
+├── models/
+│   └── user.js
+├── routes/
+│   └── userRoutes.js
+├── server.js
+```
 
-### Project Breakdown:
+---
 
-1. **Create a GitHub repository**: Set up a new repository with an appropriate and descriptive name.
-2. **Set up a development branch**: Create a development branch and set it as the default branch on GitHub.
-3. **Clone the repository**: Clone the repository to your local environment to start working.
-4. **Open the Figma design**: Review the Figma file provided for reference.
-5. **Scope of Implementation**: Implement both the mobile and desktop versions of the *Homepage (1440)* and *Portfolio Page (1441)* using a mobile-first approach.
-6. **Develop the design from scratch**: Use your preferred IDE to implement the Figma design from scratch.
-7. **Commit frequently**: Make frequent commits to document your progress throughout the implementation.
-8. **Use HTML semantics**: Ensure to incorporate HTML semantic elements wherever possible for better code readability and accessibility.
-9. **Create a Loom video**: Once completed, record a video of at least 4 minutes using Loom, with your face visible as you share your screen. Provide a detailed explanation of each component used in your code and how they interconnect. Note that the code will not be reviewed if the video does not meet the minimum requirements.
-10. **Deploy the project**: Deploy your project on Render.com and ensure it is accessible.
-11. **Add a professional README**: Write a detailed README file for the project, including the link to your Loom recording and the render deployment.
-12. **Submit your work**: Create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
-13. **Await code review**: Once submitted, await feedback on your code and make adjustments where necessary.
-14. **Merge approved code**: After receiving approval, merge your changes into the development branch.
+#### **2. Define the Controller**
 
-*Remember, you have a MAXIMUM of 3 code reviews per project*
+Create a file called `userController.js` in the `controllers/` folder.
 
+```javascript
+// Import the User model
+const User = require('../models/user');
 
-### You're on your way to creating a stunning startup website! 🚀 Keep coding and exploring! 💻
+// Controller to create a new user
+const createUser = async (req, res) => {
+  try {
+    const newUser = new User(req.body); // Creates a new user from the request body
+    const savedUser = await newUser.save(); // Saves the user to the database
+    res.status(201).json(savedUser); // Sends the saved user as a response
+  } catch (error) {
+    res.status(400).json({ error: error.message }); // Sends an error response if something goes wrong
+  }
+};
+
+// Controller to fetch all users
+const getAllUsers = async (req, res) => {
+  try {
+    const users = await User.find(); // Retrieves all users from the database
+    res.status(200).json(users); // Sends the list of users as a response
+  } catch (error) {
+    res.status(500).json({ error: error.message }); // Sends an error response if something goes wrong
+  }
+};
+
+// Export the controllers
+module.exports = {
+  createUser,
+  getAllUsers,
+};
+```
+
+**Line-by-Line Explanation**:
+
+1. **`const User = require('../models/user');`**  
+   - Imports the `User` model, which defines the structure and methods for interacting with the `users` collection in MongoDB.
+
+2. **`const createUser = async (req, res) => { ... }`**  
+   - Defines the `createUser` controller function.
+   - It is asynchronous because it interacts with the database, which is an I/O operation.
+
+3. **`const newUser = new User(req.body);`**  
+   - Creates a new instance of the `User` model with data from the request body (`req.body`).
+
+4. **`const savedUser = await newUser.save();`**  
+   - Saves the newly created user to the database and waits for the operation to complete.
+
+5. **`res.status(201).json(savedUser);`**  
+   - Sends the newly saved user back to the client with a `201 Created` HTTP status code.
+
+6. **`res.status(400).json({ error: error.message });`**  
+   - Catches errors (e.g., validation errors) and sends them to the client with a `400 Bad Request` status code.
+
+7. **`const getAllUsers = async (req, res) => { ... }`**  
+   - Defines the `getAllUsers` controller function, which retrieves all users from the database.
+
+8. **`const users = await User.find();`**  
+   - Queries the database for all documents in the `users` collection.
+
+9. **`res.status(200).json(users);`**  
+   - Sends the list of users to the client with a `200 OK` HTTP status code.
+
+10. **`res.status(500).json({ error: error.message });`**  
+    - Handles server errors and sends a `500 Internal Server Error` status code to the client.
+
+11. **`module.exports = { createUser, getAllUsers };`**  
+    - Exports the `createUser` and `getAllUsers` functions so they can be used in other parts of the application.
+
+---
+
+#### **3. Define Routes**
+
+Create a file called `userRoutes.js` in the `routes/` folder.
+
+```javascript
+const express = require('express');
+const { createUser, getAllUsers } = require('../controllers/userController');
+
+const router = express.Router();
+
+// Route to create a new user
+router.post('/users', createUser);
+
+// Route to fetch all users
+router.get('/users', getAllUsers);
+
+module.exports = router;
+```
+
+**Line-by-Line Explanation**:
+
+1. **`const express = require('express');`**  
+   - Imports the Express library.
+
+2. **`const { createUser, getAllUsers } = require('../controllers/userController');`**  
+   - Imports the `createUser` and `getAllUsers` controller functions.
+
+3. **`const router = express.Router();`**  
+   - Creates a new router instance to handle routes related to users.
+
+4. **`router.post('/users', createUser);`**  
+   - Defines a POST route to `/users` and associates it with the `createUser` controller.
+
+5. **`router.get('/users', getAllUsers);`**  
+   - Defines a GET route to `/users` and associates it with the `getAllUsers` controller.
+
+6. **`module.exports = router;`**  
+   - Exports the router so it can be used in the main application.
+
+---
+
+#### **4. Use the Routes in the Application**
+
+Modify `server.js` to use the routes:
+
+```javascript
+const express = require('express');
+const mongoose = require('mongoose');
+const userRoutes = require('./routes/userRoutes');
+
+const app = express();
+app.use(express.json());
+
+// MongoDB connection
+mongoose
+  .connect('mongodb+srv://<username>:<password>@cluster0.mongodb.net/myDatabase', {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+  })
+  .then(() => console.log('Connected to MongoDB Atlas'))
+  .catch((err) => console.error('Connection error:', err));
+
+// Use the user routes
+app.use('/api', userRoutes);
+
+app.listen(3000, () => {
+  console.log('Server is running on port 3000');
+});
+```
+
+**Line-by-Line Explanation**:
+
+1. **`const userRoutes = require('./routes/userRoutes');`**  
+   - Imports the user-related routes.
+
+2. **`app.use('/api', userRoutes);`**  
+   - Tells the application to use the `userRoutes` for any path starting with `/api`.
+
+---
+
+## Video Tutorial 📹
+
+Learn more about `Controller Functions` with these videos:
+
+- [Controllers PART 1](https://www.youtube.com/watch?v=oEHHjs1UVXQ&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=6)
+- [Controllers PART 2](https://www.youtube.com/watch?v=oEHHjs1UVXQ&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=7)
+
+---
+
+## **Summary**
+
+- **Controllers**: Encapsulate logic for handling requests and responses.
+- **Routes**: Define endpoints and associate them with specific controllers.
+- **Separation of concerns**: Improves code organization and maintainability.
+
+This lesson demonstrated how to use controllers to cleanly separate your application’s logic. Controllers interact with models and handle the core operations, making your routes concise and your application more maintainable.

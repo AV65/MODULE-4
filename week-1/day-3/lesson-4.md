@@ -1,263 +1,340 @@
-# Lesson 4 - Using Axios with React for HTTP Requests 🌐
-
-## Learning Objectives
-
-- Understand how to use Axios in a React application for making HTTP requests.
-- Learn to handle data fetching with Axios in functional React components using the `useEffect` and `useState` hooks.
-- Discover best practices for managing loading states and error handling with Axios.
-- Explore how to send data to APIs and work with **POST**, **PUT**, and **DELETE** requests in React using Axios.
-- Understand how to set up an Axios instance with base URLs and headers to simplify request management in React apps.
+# **Lesson 4 - Building a Full-Stack MERN Application**
 
 ---
 
-### Introduction to Axios in React
+## **Learning Objectives**
 
-In React applications, Axios is widely used for making HTTP requests to APIs, enabling dynamic data fetching and submission. With its promise-based syntax, Axios integrates smoothly with React's lifecycle and state management, providing a reliable way to handle async operations like loading and error handling.
+By the end of this lesson, you will:
+1. Understand the MERN stack architecture.
+2. Learn how to create a simple full-stack MERN application.
+3. Set up a MongoDB database, an Express backend, and a React frontend.
+4. Use controllers to structure the backend and make the routes cleaner and more maintainable.
+5. Connect the frontend with the backend.
 
 ---
 
-### 1. Installing and Setting Up Axios in React
+## **What is the MERN Stack?**
 
-To use Axios in a React project, install it via npm:
+The **MERN** stack is a combination of technologies used to build full-stack web applications:
 
-```bash
-npm install axios
+- **M**ongoDB: A NoSQL database for storing data.
+- **E**xpress.js: A backend web application framework for building RESTful APIs.
+- **R**eact.js: A frontend library for building user interfaces.
+- **N**ode.js: A runtime environment for executing JavaScript on the server.
+
+---
+
+## **Building a Simple MERN App**
+
+We’ll create a **To-Do List App** that allows users to:
+- Add tasks.
+- View tasks.
+- Delete tasks.
+
+We will organize the routes using controllers for cleaner and more maintainable code.
+
+---
+
+## **1. Folder Structure**
+
+Organize your project like this:
+
+```
+mern-todo/
+│
+├── backend/
+│   ├── controllers/
+│   │   ├── todoController.js
+│   ├── models/
+│   │   ├── todo.js
+│   ├── routes/
+│   │   ├── todoRoutes.js
+│   ├── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│       ├── components/
+│       │   ├── TodoApp.js
+│       ├── App.js
+│       ├── index.js
+│
+└── README.md
 ```
 
-Import Axios in the component where you’ll use it:
+---
+
+## **2. Backend Setup**
+
+### **Step 1: Initialize the Project**
+
+1. Create a `backend` folder:
+   ```bash
+   mkdir backend && cd backend
+   npm init -y
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install express mongoose dotenv cors
+   ```
+
+### **Step 2: Set Up MongoDB**
+
+- Create a free MongoDB Atlas account at [mongodb.com](https://www.mongodb.com/) and set up a cluster.
+- Get the connection string and store it in a `.env` file as `MONGO_URI`.
+
+### **Step 3: Create the Server**
+
+**`server.js`**
 
 ```javascript
-import axios from 'axios';
+const express = require('express');
+const mongoose = require('mongoose');
+const cors = require('cors');
+const dotenv = require('dotenv');
+
+dotenv.config();
+const app = express();
+
+// Middleware
+app.use(express.json());
+app.use(cors());
+
+// MongoDB connection
+mongoose
+  .connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log('Connected to MongoDB'))
+  .catch((error) => console.error('Error connecting to MongoDB:', error));
+
+// Routes
+app.use('/api/todos', require('./routes/todoRoutes'));
+
+// Start server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
 ```
 
 ---
 
-### 2. Fetching Data with Axios and `useEffect`
+### **Step 4: Create a Mongoose Model**
 
-To fetch data when a component mounts, use `axios.get` within the `useEffect` hook, along with `useState` to manage data, loading, and error states.
-
-#### Example: Basic Data Fetch
+**`models/todo.js`**
 
 ```javascript
-import React, { useEffect, useState } from 'react';
+const mongoose = require('mongoose');
+
+const todoSchema = new mongoose.Schema({
+  task: { type: String, required: true },
+  completed: { type: Boolean, default: false },
+});
+
+module.exports = mongoose.model('Todo', todoSchema);
+```
+
+---
+
+### **Step 5: Create Controllers for Routes**
+
+Now, we will add controllers to handle the logic for the routes.
+
+#### **Controller for To-Do Routes**
+
+**`controllers/todoController.js`**
+
+```javascript
+const Todo = require('../models/todo');
+
+// Get all todos
+const getAllTodos = async (req, res) => {
+  try {
+    const todos = await Todo.find();
+    res.status(200).json(todos);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// Add a new todo
+const addTodo = async (req, res) => {
+  try {
+    const newTodo = new Todo({
+      task: req.body.task,
+      completed: req.body.completed || false,
+    });
+    const savedTodo = await newTodo.save();
+    res.status(201).json(savedTodo);
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+};
+
+// Delete a todo
+const deleteTodo = async (req, res) => {
+  try {
+    const deletedTodo = await Todo.findByIdAndDelete(req.params.id);
+    res.status(200).json(deletedTodo);
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+module.exports = { getAllTodos, addTodo, deleteTodo };
+```
+
+---
+
+### **Step 6: Create Routes**
+
+Now, update the `routes` to use the controller functions.
+
+#### **To-Do Routes**
+
+**`routes/todoRoutes.js`**
+
+```javascript
+const express = require('express');
+const { getAllTodos, addTodo, deleteTodo } = require('../controllers/todoController');
+const router = express.Router();
+
+// Routes
+router.get('/', getAllTodos);  // Fetch all todos
+router.post('/', addTodo);     // Add a new todo
+router.delete('/:id', deleteTodo); // Delete a todo by ID
+
+module.exports = router;
+```
+
+---
+
+## **3. Frontend Setup**
+
+### **Step 1: Initialize React**
+
+1. Create a `frontend` folder:
+   ```bash
+   npx create-react-app frontend
+   cd frontend
+   ```
+
+2. Install Axios:
+   ```bash
+   npm install axios
+   ```
+
+### **Step 2: Create Components**
+
+**`src/components/TodoApp.js`**
+
+```javascript
+import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 
-function DataFetchingComponent() {
-  const [data, setData] = useState([]); // State to store data from the API
-  const [loading, setLoading] = useState(true); // State to indicate loading status
-  const [error, setError] = useState(null); // State to store any error that occurs
+const TodoApp = () => {
+  const [todos, setTodos] = useState([]);
+  const [task, setTask] = useState('');
 
+  // Fetch todos
   useEffect(() => {
-    axios.get('https://api.example.com/data') // Make a GET request to the API
-      .then(response => {
-        setData(response.data); // Store the data from the API response in `data`
-        setLoading(false); // Set loading to false after data is fetched
-      })
-      .catch(err => {
-        setError(err.message); // Store error message if request fails
-        setLoading(false); // Set loading to false if there’s an error
-      });
-  }, []); // Empty dependency array to ensure it only runs once on component mount
+    axios.get('http://localhost:5000/api/todos')
+      .then((response) => setTodos(response.data))
+      .catch((error) => console.error(error));
+  }, []);
 
-  if (loading) return <p>Loading...</p>; // Display loading message while data is loading
-  if (error) return <p>Error: {error}</p>; // Display error message if there's an error
+  // Add a new todo
+  const addTodo = () => {
+    axios.post('http://localhost:5000/api/todos', { task })
+      .then((response) => setTodos([...todos, response.data]))
+      .catch((error) => console.error(error));
+    setTask('');
+  };
+
+  // Delete a todo
+  const deleteTodo = (id) => {
+    axios.delete(`http://localhost:5000/api/todos/${id}`)
+      .then(() => setTodos(todos.filter((todo) => todo._id !== id)))
+      .catch((error) => console.error(error));
+  };
 
   return (
     <div>
-      <h2>Data List</h2>
+      <h1>To-Do List</h1>
+      <input
+        type="text"
+        value={task}
+        onChange={(e) => setTask(e.target.value)}
+        placeholder="Enter a task"
+      />
+      <button onClick={addTodo}>Add</button>
       <ul>
-        {data.map(item => <li key={item.id}>{item.name}</li>)} {/* Display each data item */}
+        {todos.map((todo) => (
+          <li key={todo._id}>
+            {todo.task}
+            <button onClick={() => deleteTodo(todo._id)}>Delete</button>
+          </li>
+        ))}
       </ul>
     </div>
   );
-}
+};
 
-export default DataFetchingComponent;
+export default TodoApp;
 ```
 
-**Line-by-Line Explanation:**
+### **Step 3: Update `App.js`**
 
-1. **`import React, { useEffect, useState } from 'react';`**: Imports React and hooks for state management and side effects.
-2. **`import axios from 'axios';`**: Imports Axios for making HTTP requests.
-3. **`const [data, setData] = useState([]);`**: Initializes `data` state to hold API data as an array.
-4. **`const [loading, setLoading] = useState(true);`**: Initializes `loading` state to `true` to indicate data is being loaded.
-5. **`const [error, setError] = useState(null);`**: Initializes `error` state to `null` to hold error messages if any occur.
-6. **`useEffect(() => {...}, []);`**: `useEffect` runs the data-fetching logic once when the component mounts.
-7. **`axios.get('https://api.example.com/data')`**: Sends a GET request to the specified API endpoint.
-8. **`.then(response => {...})`**: Runs if the request is successful, receiving the data in `response`.
-9. **`setData(response.data);`**: Updates the `data` state with the fetched data.
-10. **`setLoading(false);`**: Sets `loading` to `false`, signaling the data has loaded.
-11. **`.catch(err => {...})`**: Runs if the request fails, receiving error details in `err`.
-12. **`setError(err.message);`**: Sets `error` state to the error message.
-13. **`setLoading(false);`**: Ensures `loading` is set to `false` even when there’s an error.
-14. **`if (loading) return <p>Loading...</p>;`**: Displays “Loading…” while data is loading.
-15. **`if (error) return <p>Error: {error}</p>;`**: Displays error message if an error occurs.
-16. **`data.map(item => <li key={item.id}>{item.name}</li>)`**: Maps over `data`, displaying each item in a list.
-
----
-
-### 3. Handling POST Requests in React
-
-To send data to an API, use `axios.post`, often used in forms for submitting user input.
-
-#### Example: Submitting Form Data
+**`src/App.js`**
 
 ```javascript
-import React, { useState } from 'react';
-import axios from 'axios';
+import React from 'react';
+import TodoApp from './components/TodoApp';
 
-function FormSubmissionComponent() {
-  const [username, setUsername] = useState(''); // State for form input
-  const [responseMessage, setResponseMessage] = useState(''); // State for storing response
-
-  const handleSubmit = (e) => {
-    e.preventDefault(); // Prevents form from reloading the page
-    axios.post('https://api.example.com/users', { username }) // POST request to API
-      .then(response => setResponseMessage(`User created: ${response.data.username}`))
-      .catch(error => setResponseMessage(`Error: ${error.message}`));
-  };
-
+function App() {
   return (
     <div>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          value={username}
-          onChange={(e) => setUsername(e.target.value)} // Updates state with input
-          placeholder="Username"
-        />
-        <button type="submit">Submit</button>
-      </form>
-      <p>{responseMessage}</p>
+      <TodoApp />
     </div>
   );
 }
 
-export default FormSubmissionComponent;
+export default App;
 ```
-
-**Line-by-Line Explanation:**
-
-1. **`const [username, setUsername] = useState('');`**: Initializes `username` state to hold the form input.
-2. **`const [responseMessage, setResponseMessage] = useState('');`**: Initializes `responseMessage` to display feedback after submission.
-3. **`handleSubmit = (e) => {...};`**: Function to handle form submission, with `e.preventDefault()` preventing page reload.
-4. **`axios.post('https://api.example.com/users', { username })`**: Sends POST request, passing `username` in the request body.
-5. **`.then(response => {...})`**: Runs on success, updating `responseMessage` with confirmation.
-6. **`.catch(error => {...})`**: Runs on error, updating `responseMessage` with error details.
-7. **`onChange={(e) => setUsername(e.target.value)}`**: Updates `username` with input as the user types.
 
 ---
 
-### 4. Updating Data with PUT Requests
+## **4. Connect Backend and Frontend**
 
-Use `axios.put` to update existing data by sending a new version of an item to the API.
-
-#### Example: Updating User Data
-
-```javascript
-import React, { useState } from 'react';
-import axios from 'axios';
-
-function UpdateUserComponent() {
-  const [userId, setUserId] = useState(''); // State for the user ID
-  const [username, setUsername] = useState(''); // State for updated username
-  const [responseMessage, setResponseMessage] = useState(''); // State for response message
-
-  const handleUpdate = () => {
-    axios.put(`https://api.example.com/users/${userId}`, { username }) // PUT request to update user
-      .then(response => setResponseMessage(`User updated: ${response.data.username}`))
-      .catch(error => setResponseMessage(`Error: ${error.message}`));
-  };
-
-  return (
-    <div>
-      <input
-        type="text"
-        value={userId}
-        onChange={(e) => setUserId(e.target.value)} // Updates userId with input
-        placeholder="User ID"
-      />
-      <input
-        type="text"
-        value={username}
-        onChange={(e) => setUsername(e.target.value)} // Updates username with input
-        placeholder="New Username"
-      />
-      <button onClick={handleUpdate}>Update User</button>
-      <p>{responseMessage}</p>
-    </div>
-  );
-}
-
-export default UpdateUserComponent;
-```
-
-**Line-by-Line Explanation:**
-
-1. **`const [userId, setUserId] = useState('');`**: Holds the user ID for updating.
-2. **`const [username, setUsername] = useState('');`**: Holds the new username.
-3. **`const [responseMessage, setResponseMessage] = useState('');`**: Stores the response after update.
-4. **`axios.put(`https://api.example.com/users/${userId}`, { username })`**: Sends PUT request with user ID and new username.
-5. **`.then(response => {...})`**: Updates `responseMessage` on success
-
-.
-6. **`.catch(error => {...})`**: Updates `responseMessage` with error details on failure.
+- Add the backend URL to the frontend (`http://localhost:5000/api/todos`).
+- Run the backend and frontend concurrently:
+  - Start the backend:
+    ```bash
+    cd backend
+    node server.js
+    ```
+  - Start the frontend:
+    ```bash
+    cd frontend
+    npm start
+    ```
 
 ---
 
-### 5. Deleting Data with DELETE Requests
+## **Summary**
 
-Use `axios.delete` to remove data from the server based on a specified ID.
-
-#### Example: Deleting a User
-
-```javascript
-import React, { useState } from 'react';
-import axios from 'axios';
-
-function DeleteUserComponent() {
-  const [userId, setUserId] = useState(''); // State for user ID to delete
-  const [responseMessage, setResponseMessage] = useState(''); // State for response message
-
-  const handleDelete = () => {
-    axios.delete(`https://api.example.com/users/${userId}`) // DELETE request to remove user
-      .then(() => setResponseMessage('User deleted'))
-      .catch(error => setResponseMessage(`Error: ${error.message}`));
-  };
-
-  return (
-    <div>
-      <input
-        type="text"
-        value={userId}
-        onChange={(e) => setUserId(e.target.value)} // Updates userId with input
-        placeholder="User ID"
-      />
-      <button onClick={handleDelete}>Delete User</button>
-      <p>{responseMessage}</p>
-    </div>
-  );
-}
-
-export default DeleteUserComponent;
-```
-
-**Line-by-Line Explanation:**
-
-1. **`const [userId, setUserId] = useState('');`**: Holds the ID of the user to delete.
-2. **`const [responseMessage, setResponseMessage] = useState('');`**: Stores response after deletion.
-3. **`axios.delete(`https://api.example.com/users/${userId}`)`**: Sends DELETE request for user with specified ID.
-4. **`.then(() => {...})`**: Updates `responseMessage` to confirm deletion.
-5. **`.catch(error => {...})`**: Updates `responseMessage` with error details if deletion fails.
+1. **Backend**: Created with Express and MongoDB to handle API routes using controllers for separation of concerns.
+2. **Frontend**: Built with React to interact with the API and display data.
+3. **Connection**: Used Axios to connect the frontend with the backend.
 
 ---
 
-### Summary
+## Video Tutorial 📹
 
-- **Data Fetching**: Use `axios.get` and `useEffect` to load data on component mount.
-- **Data Submission**: Use `axios.post` to submit form data.
-- **Data Updating**: Use `axios.put` to update data based on an ID.
-- **Data Deletion**: Use `axios.delete` to remove data based on an ID.
-- **State and Loading**: Manage data, loading, and error states to control component rendering.
+By this point, you should have completed the backend portion of the MERN Stack tutorial. Now, it's time to continue watching the remaining videos in the playlist to learn how to integrate the backend built with Node, Express, and MongoDB with the frontend developed using React.
 
-This step-by-step breakdown aims to enhance understanding of how each part interacts with Axios and React, making it easier to integrate these concepts into your projects. Happy coding! 👩‍💻👨‍💻
+The link to the playlist is provided below. Watch videos **#8 (Making a React App) to #14 (Finishing Touches)**
+
+[MERN Stack Crash Course Tutorial](https://www.youtube.com/playlist?list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE)
+
+---
+
+## You now have a fully functional MERN app using controllers for cleaner and more modular code! 🎉

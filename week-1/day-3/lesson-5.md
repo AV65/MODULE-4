@@ -1,182 +1,356 @@
-# Lesson 4 - Using React Context API for Global State Management 🌐
-
-## Learning Objectives
-
-- Understand the purpose and benefits of using the Context API for state management in React applications.
-- Learn how to create a context and provide state to the components that need it.
-- Discover how to consume context values using the `useContext` hook.
-- Explore best practices for structuring context in larger applications.
-- Understand how to handle updates to the global state and propagate changes throughout your app.
+# **Lesson 5 - Implementing Authentication in a MERN Stack Application**
 
 ---
 
-### Introduction to React Context API
+## **Learning Objectives**
 
-The React Context API provides a way to share values between components without having to pass props down through every level of the component tree. This is particularly useful for global state management, allowing you to manage and share state across your application effectively. The Context API helps reduce prop drilling and makes your code cleaner and more maintainable.
+By the end of this lesson, you will:
+1. Understand how to implement authentication in a MERN stack application.
+2. Learn how to use **JWT** (JSON Web Token) for user authentication and session management.
+3. Use **Bcrypt** to securely hash passwords.
+4. Validate user inputs using the **Validator** library.
+5. Configure **CORS** (Cross-Origin Resource Sharing) for secure communication between the frontend and backend.
 
 ---
 
-### 1. Creating a Context
+## **What is Authentication in Web Applications?**
 
-To get started with the Context API, you first need to create a context. This involves using the `createContext` function from React.
+Authentication is the process of verifying the identity of a user before allowing access to specific resources. In modern web applications, this typically involves a **login** mechanism, where users provide credentials (such as a username and password), and a token (JWT) is returned to maintain the user's session.
 
-#### Example: Creating a User Context
+---
+
+## **JWT Overview**
+
+**JWT** is a compact and self-contained way to securely transmit information between parties as a JSON object. It is commonly used for:
+- User authentication.
+- Information exchange between the frontend and backend.
+
+A JWT consists of three parts:
+1. **Header**: Contains metadata (typically the type of token and the algorithm used).
+2. **Payload**: Contains the claims (data), such as user information or other data you want to share.
+3. **Signature**: Ensures the token has not been tampered with.
+
+---
+
+## **Setting Up Authentication in the MERN Stack**
+
+We'll build an authentication system using JWT, Bcrypt, and Validator, integrated into our MERN stack application. We’ll also configure CORS to ensure secure API communication.
+
+---
+
+## **1. Folder Structure Update**
+
+We will expand our previous folder structure to include new files for authentication:
+
+```
+mern-auth/
+│
+├── backend/
+│   ├── controllers/
+│   │   ├── authController.js
+│   ├── models/
+│   │   ├── user.js
+│   ├── routes/
+│   │   ├── authRoutes.js
+│   ├── server.js
+│
+├── frontend/
+│   ├── public/
+│   ├── src/
+│       ├── components/
+│       │   ├── Login.js
+│       │   ├── Register.js
+│       ├── App.js
+│       ├── index.js
+│
+└── README.md
+```
+
+---
+
+## **2. Backend Setup**
+
+### **Step 1: Install Dependencies**
+
+In the `backend` directory, we need to install additional dependencies for authentication:
+
+```bash
+npm install bcryptjs jsonwebtoken validator cors
+```
+
+- **bcryptjs**: A library for hashing passwords.
+- **jsonwebtoken (JWT)**: Used to create and verify tokens.
+- **validator**: A library for validating user input (e.g., email and password).
+- **cors**: Enables cross-origin resource sharing to allow communication between the frontend and backend.
+
+---
+
+### **Step 2: Create the User Model**
+
+We'll define the **User** model to store user credentials (email and hashed password).
+
+**`models/user.js`**
 
 ```javascript
-import React, { createContext, useState } from 'react';
+const mongoose = require('mongoose');
 
-// Create a UserContext with a default value
-const UserContext = createContext();
+const userSchema = new mongoose.Schema({
+  email: { type: String, required: true, unique: true },
+  password: { type: String, required: true },
+});
 
-const UserProvider = ({ children }) => {
-  const [user, setUser] = useState(null); // State to hold user information
+module.exports = mongoose.model('User', userSchema);
+```
+
+---
+
+### **Step 3: Create the Authentication Controller**
+
+We will create a controller to handle user registration and login. In the registration flow, we will hash the password with **bcryptjs** and validate the input using **validator**. Upon successful login, we will generate a JWT.
+
+**`controllers/authController.js`**
+
+```javascript
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const validator = require('validator');
+const User = require('../models/user');
+
+// Register a new user
+const registerUser = async (req, res) => {
+  const { email, password } = req.body;
+
+  // Input validation
+  if (!validator.isEmail(email)) {
+    return res.status(400).json({ error: 'Invalid email format' });
+  }
+  if (password.length < 6) {
+    return res.status(400).json({ error: 'Password must be at least 6 characters' });
+  }
+
+  try {
+    // Check if the user already exists
+    const existingUser = await User.findOne({ email });
+    if (existingUser) {
+      return res.status(400).json({ error: 'User already exists' });
+    }
+
+    // Hash the password
+    const hashedPassword = await bcrypt.hash(password, 10);
+
+    // Create the new user
+    const newUser = new User({ email, password: hashedPassword });
+    await newUser.save();
+
+    // Return success response
+    res.status(201).json({ message: 'User registered successfully' });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+// Login a user
+const loginUser = async (req, res) => {
+  const { email, password } = req.body;
+
+  try {
+    // Find the user by email
+    const user = await User.findOne({ email });
+    if (!user) {
+      return res.status(400).json({ error: 'Invalid credentials' });
+    }
+
+    // Compare the entered password with the hashed password
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch) {
+      return res.status(400).json({ error: 'Invalid credentials' });
+    }
+
+    // Create a JWT token
+    const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '1h' });
+
+    // Return the token
+    res.status(200).json({ token });
+  } catch (error) {
+    res.status(500).json({ error: error.message });
+  }
+};
+
+module.exports = { registerUser, loginUser };
+```
+
+---
+
+### **Step 4: Create Authentication Routes**
+
+We'll set up the routes to handle registration and login requests.
+
+**`routes/authRoutes.js`**
+
+```javascript
+const express = require('express');
+const { registerUser, loginUser } = require('../controllers/authController');
+const router = express.Router();
+
+// Registration and login routes
+router.post('/register', registerUser);
+router.post('/login', loginUser);
+
+module.exports = router;
+```
+
+---
+
+### **Step 5: Configure CORS and JWT Authentication Middleware**
+
+We need to add CORS support and create middleware to verify the JWT token for protected routes.
+
+**`server.js`**
+
+```javascript
+const express = require('express');
+const mongoose = require('mongoose');
+const dotenv = require('dotenv');
+const cors = require('cors');
+
+dotenv.config();
+const app = express();
+
+// Middleware
+app.use(express.json());
+app.use(cors());
+
+// MongoDB connection
+mongoose
+  .connect(process.env.MONGO_URI, { useNewUrlParser: true, useUnifiedTopology: true })
+  .then(() => console.log('Connected to MongoDB'))
+  .catch((error) => console.error('Error connecting to MongoDB:', error));
+
+// Routes
+app.use('/api/auth', require('./routes/authRoutes'));
+
+// Start server
+const PORT = process.env.PORT || 5000;
+app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
+```
+
+---
+
+## **3. Frontend Setup**
+
+### **Step 1: Create Login and Register Components**
+
+We’ll create simple login and registration forms to interact with the backend.
+
+**`src/components/Register.js`**
+
+```javascript
+import React, { useState } from 'react';
+import axios from 'axios';
+
+const Register = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      await axios.post('http://localhost:5000/api/auth/register', { email, password });
+      alert('Registration successful');
+    } catch (err) {
+      setError(err.response.data.error);
+    }
+  };
 
   return (
-    <UserContext.Provider value={{ user, setUser }}>
-      {children} {/* Render child components */}
-    </UserContext.Provider>
+    <form onSubmit={handleSubmit}>
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
+      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
+      <button type="submit">Register</button>
+      {error && <p>{error}</p>}
+    </form>
   );
 };
 
-export { UserContext, UserProvider };
+export default Register;
 ```
 
-**Line-by-Line Explanation:**
+**`src/components/Login.js`**
 
-1. **`import React, { createContext, useState } from 'react';`**: Imports React and necessary hooks.
-2. **`const UserContext = createContext();`**: Creates a new context for user data.
-3. **`const UserProvider = ({ children }) => {...}`**: Defines a provider component that wraps its children.
-4. **`const [user, setUser] = useState(null);`**: Initializes state to hold user information.
-5. **`<UserContext.Provider value={{ user, setUser }}>`**: Provides the current user and the function to update it to all children.
-6. **`{children}`**: Renders any components wrapped by the `UserProvider`.
+```javascript
+import React, { useState } from 'react';
+import axios from 'axios';
+
+const Login = () => {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState('');
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    try {
+      const response = await axios.post('http://localhost:5000/api/auth/login', { email, password });
+      localStorage.setItem('token', response.data.token);  // Save token in local storage
+      alert('Login successful');
+    } catch (err) {
+      setError(err.response.data.error);
+    }
+  };
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="Email" required />
+      <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Password" required />
+      <button type="submit">Login</button>
+      {error && <p>{error}</p>}
+    </form>
+  );
+};
+
+export default Login;
+```
 
 ---
 
-### 2. Using the Provider in Your Application
+### **Step 2: Update `App.js`**
 
-Once you have created the context and provider, wrap your application (or a part of it) with the `UserProvider` to make the context available to all nested components.
+Ensure the login and register components are included in the main app.
 
-#### Example: App Component
+**`src/App.js`**
 
 ```javascript
 import React from 'react';
-import { UserProvider } from './UserContext'; // Import the UserProvider
-import UserProfile from './UserProfile'; // Import a component that will use the context
+import Register from './components/Register';
+import Login from './components/Login';
 
 function App() {
   return (
-    <UserProvider>
-      <UserProfile /> {/* Nested component that can access user context */}
-    </UserProvider>
+    <div>
+      <Register />
+      <Login />
+    </div>
   );
 }
 
 export default App;
 ```
 
-**Line-by-Line Explanation:**
+---
 
-1. **`import React from 'react';`**: Imports React library.
-2. **`import { UserProvider } from './UserContext';`**: Imports the UserProvider to wrap the application.
-3. **`import UserProfile from './UserProfile';`**: Imports a component that will consume the context.
-4. **`<UserProvider>`**: Wraps child components to provide user context.
-5. **`<UserProfile />`**: Renders a component that can access user data.
+## **Summary**
+
+1. **JWT Authentication**: We used JWT for managing user sessions after login.
+2. **Bcrypt**: Passwords were securely hashed using bcryptjs.
+3. **Validator**: We validated user inputs such as email and password for security.
+4. **CORS**: We configured CORS to allow communication between the frontend and backend.
 
 ---
 
-### 3. Consuming Context with `useContext`
+## Video Tutorial 📹
 
-To access the context values in a functional component, use the `useContext` hook.
-
-#### Example: User Profile Component
-
-```javascript
-import React, { useContext } from 'react';
-import { UserContext } from './UserContext'; // Import the UserContext
-
-function UserProfile() {
-  const { user, setUser } = useContext(UserContext); // Access user context values
-
-  const handleLogin = () => {
-    setUser({ name: 'John Doe', age: 30 }); // Set user information on login
-  };
-
-  return (
-    <div>
-      {user ? (
-        <h1>Welcome, {user.name}!</h1> // Display user name if logged in
-      ) : (
-        <button onClick={handleLogin}>Login</button> // Show login button if not logged in
-      )}
-    </div>
-  );
-}
-
-export default UserProfile;
-```
-
-**Line-by-Line Explanation:**
-
-1. **`import React, { useContext } from 'react';`**: Imports React and the `useContext` hook.
-2. **`import { UserContext } from './UserContext';`**: Imports the UserContext to access user data.
-3. **`const { user, setUser } = useContext(UserContext);`**: Destructures user and setUser from the context.
-4. **`const handleLogin = () => {...};`**: Defines a function to set user data when logging in.
-5. **`{user ? (...)} : (...)`**: Conditional rendering to display welcome message or login button.
-6. **`<button onClick={handleLogin}>Login</button>`**: Calls handleLogin when the button is clicked.
+To get detailed explanation and demonstration of how to implement Authentication in a MERN Stack App, watch this playlist on [MERN Auth Tutorial](https://www.youtube.com/playlist?list=PL4cUxeGkcC9g8OhpOZxNdhXggFz2lOuCT)
 
 ---
-
-### 4. Updating Global State
-
-The global state can be updated from any component that consumes the context. This allows for a reactive application where changes propagate automatically.
-
-#### Example: Updating User Info
-
-```javascript
-import React, { useContext } from 'react';
-import { UserContext } from './UserContext';
-
-function UpdateUserComponent() {
-  const { setUser } = useContext(UserContext); // Access setUser from context
-
-  const updateUser = () => {
-    setUser(prevState => ({ ...prevState, age: 31 })); // Update user age
-  };
-
-  return (
-    <button onClick={updateUser}>Update Age</button>
-  );
-}
-
-export default UpdateUserComponent;
-```
-
-**Line-by-Line Explanation:**
-
-1. **`import React, { useContext } from 'react';`**: Imports React and `useContext`.
-2. **`import { UserContext } from './UserContext';`**: Imports the UserContext to access the setter function.
-3. **`const { setUser } = useContext(UserContext);`**: Destructures setUser from the context.
-4. **`const updateUser = () => {...};`**: Function to update user information.
-5. **`setUser(prevState => ({ ...prevState, age: 31 }));`**: Updates user age while preserving other state properties.
-6. **`<button onClick={updateUser}>Update Age</button>`**: Button to trigger user update.
-
----
-
-### 5. Best Practices for Using Context API
-
-- **Limit Context Usage**: Use context for global state that is truly shared among many components to avoid unnecessary re-renders.
-- **Split Contexts**: Create multiple contexts for different parts of the state to keep concerns separate and improve performance.
-- **Use Memoization**: Use `React.memo` and `useMemo` to prevent re-renders of components that do not depend on context changes.
-- **Combine with Other State Management Tools**: Context can be combined with other libraries like Redux for more complex state management needs.
-
----
-
-### Summary
-
-- **Creating Context**: Use `createContext` to create a new context and a provider component to share state.
-- **Using Provider**: Wrap components with the provider to make context values available.
-- **Consuming Context**: Use `useContext` to access context values in components.
-- **Updating State**: Modify global state from any component using the setter function provided in context.
-- **Best Practices**: Keep context usage efficient and well-structured for better performance and maintainability.
-
-This detailed breakdown aims to enhance your understanding of how the React Context API functions, empowering you to manage global state effectively in your applications. Happy coding! 👩‍💻👨‍💻
+   
+## Now you have a complete authentication system integrated into your MERN stack application! 🎉
