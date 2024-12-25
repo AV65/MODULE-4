@@ -40,8 +40,6 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 - **[Flower Delivery Website - Mobile, Tablet & Desktop Version (Responsive)](https://www.figma.com/community/file/1259217583079978202)**
 
 
-### Project Breakdown:
-
 ### Milestone 1:
 
 - Create a [MongoDB](mongodb.com) account.
@@ -64,11 +62,7 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 
 - Use the same folder structure in Milestone 1 to create a Model, Schema, Route and Controller for Users (`userModel.js, userRoutes.js and userController.js`). To ensure proper authentication, you will need to use the `Validator`, `bcrypt` and `JWT` packages.
 
-- Use `POSTMAN` to test the `API endpoints`. Remember to also check your databaase on Atlas accordingly.
-
-- Troubleshoot if any error is encountered.
-
-NOTE: The userSchema should look similar to this:
+- The userSchema should look similar to this:
 
 ```javascript
 const userSchema = new Schema({
@@ -91,12 +85,18 @@ const userSchema = new Schema({
     }
 }, {minimize: false})
 ```
-
 The `cartData` is important to ensure that each user has a seperate for saving their items.
 
+- You are advised to use `static methods` for signup and login. if you need a refresher, return to the [MERN Auth Tutorial](https://www.youtube.com/playlist?list=PL4cUxeGkcC9g8OhpOZxNdhXggFz2lOuCT).
+
+- Use `POSTMAN` to test the `Sign up and Login` actions. Remember to also check your databaase on Atlas accordingly.
+
+- Troubleshoot if any error is encountered.
 
 
+### SUBMIT YOUR PROJECT:
 
+When you have completed Milestone 2, create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
 
 
 
