@@ -1,6 +1,5 @@
-# Lesson - Redis and Caching for Faster Database API Calls  
+# Lesson 4 - Redis and Caching for Faster Database API Calls (OPTIONAL LESSON)
 
----
 
 ## Learning Objectives  
 
@@ -11,13 +10,10 @@ By the end of this lesson, you will be able to:
 - Use Redis to cache data for faster database API calls.  
 - Understand the benefits and limitations of caching with Redis.  
 
----
-
 ## What is Redis?  
 
 Redis (Remote Dictionary Server) is an **in-memory data structure store** widely used as a database, cache, and message broker. It is known for its speed and versatility, storing data in key-value pairs and supporting various data structures like strings, hashes, lists, sets, and more.  
 
----
 
 ## Key Features of Redis  
 
@@ -27,7 +23,6 @@ Redis (Remote Dictionary Server) is an **in-memory data structure store** widely
 4. **Pub/Sub Messaging**: Redis supports publish/subscribe messaging for real-time updates.  
 5. **Scalability**: Redis can be scaled horizontally using clustering.  
 
----
 
 ## Why Use Redis for Caching?  
 
@@ -36,8 +31,6 @@ Caching is the process of storing frequently accessed data in a high-speed stora
 - **Speed**: Redis operates in memory, providing very low latency.  
 - **Ease of Use**: Its simple key-value mechanism is intuitive and easy to implement.  
 - **Reduced Load**: Caching reduces the number of requests to the primary database, improving overall performance.  
-
----
 
 ## Setting Up Redis  
 
@@ -51,7 +44,7 @@ Caching is the process of storing frequently accessed data in a high-speed stora
 
 For cloud solutions, you can use services like AWS ElastiCache, Azure Cache for Redis, or Redis Cloud.  
 
----
+--
 
 ### Step 2: Install Redis in Your Node.js Project  
 
@@ -82,7 +75,6 @@ client.on('error', (err) => {
 client.connect(); // Connect to the Redis server  
 ```  
 
----
 
 ## Using Redis for Caching  
 
@@ -151,8 +143,6 @@ app.listen(3000, () => console.log('Server running on port 3000'));
 2. **Invalidate Cache**: When updating or deleting data in the database, invalidate the corresponding cache in Redis.  
 3. **Cache Layering**: Use Redis as a part of a multi-level caching strategy, with in-memory caching (e.g., in the application layer) and Redis for larger datasets.  
 
----
-
 ## Summary  
 
 1. **What You Learned**:  
@@ -168,7 +158,6 @@ app.listen(3000, () => console.log('Server running on port 3000'));
 3. **Limitations of Redis**:  
    - **Memory Constraints**: Being in-memory, it is limited by the amount of RAM available.  
    - **Data Consistency**: Cached data might become stale if not managed correctly.  
-
 ---
 
 ### Video Tutorial 📹
