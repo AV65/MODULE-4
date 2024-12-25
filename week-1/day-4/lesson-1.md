@@ -1,10 +1,10 @@
 
 # Project: Flower Delivery Website I (Backend API)
 
-## Sneak Peek: Build a Startup Website
+## Sneak Peek: Build a Flower Delivery Website
 
 <div style="text-align:center;">
-    <img src="/assets/startup_banner.png" alt="Recipe Website" style="width:60%;">
+    <img src="/assets/ecommerce.png" alt="Recipe Website" style="width:60%;">
 </div>
 
 ## Learning Objectives
@@ -17,26 +17,57 @@
 
 ## Description
 
-Your startup website project is an opportunity to showcase your ability to build a responsive website from scratch using React with a mobile-first approach. This project will help you demonstrate your skills in using React concepts like useState, useNavigate, React-Router-DOM etc
+This project provides an opportunity to build a full-stack flower ordering website with a responsive design, integrating a backend API and a React-based frontend.  
 
-By following the Figma design provided, you will create a startup website that looks exactly like the template. This will include creating the mobile version first, and later expanding to a desktop version. Kindly note that the website has 4 pages. They are:
- 1. 1440 (Homepage)
- 2. 1441 (Portfolio)
- 3. 1442 (Our Services)
- 4. 1443 (Contact Us)
+Students will create the backend API using Node.js, Express, Stripe, Multer, JWT, and Passport.js to handle user authentication, image uploads, and secure API endpoints. The API will power the flower ordering functionality, including user registration, login, product management, and order processing.  
 
-You should have already completed the designs for the Homepage and Portfolio pages. In this project, you are required to add the Our Services and Contact Us pages.
+The frontend will be developed in React, with a focus on creating a visually appealing and user-friendly interface that adapts seamlessly to desktop, tablet, and mobile devices. A Figma design template with layouts for all three views will be provided to guide the development of the responsive web design.  
 
-Please ensure that the input fields on the Contact Us page are being tracked using the useState hook. Additionally, you should incorporate a custom map that displays your home or office address as the location marker. Animations should be added to the website using Framer Motion. Feel free to add any type of animation of your choice. You can visit sites like [konectin.org](https://konectin.org) for animation ideas.
+By completing this project, students will demonstrate their ability to:
+- Build a secure and scalable backend API.
+- Integrate a backend API with a React frontend.
+- Use JWT and Passport.js for user authentication.
+- Handle image uploads with Multer.
+- Integrate an online payment platform
+- Implement responsive web design across different screen sizes.  
+
+This project equips students with practical full-stack development skills and showcases their ability to build professional-grade web applications.  
 
 ## Figma Design Template
 
-We have provided a Figma design template for your startup website. Please follow this design precisely to ensure consistency and accuracy. 
+We have provided a Figma design template for your Flower Delivery website. Please follow this design precisely to ensure consistency and accuracy. 
 
-- **[Startup Website - Mobile & Desktop Version (Responsive)](https://www.figma.com/design/2ZlMLgNZXAhyBVOhOrYQ9o/Responsive-Startup-Website-(Community)?node-id=0-1&node-type=canvas&t=CmSLMp240WNuUFhJ-0)**
+- **[Flower Delivery Website - Mobile, Tablet & Desktop Version (Responsive)](https://www.figma.com/community/file/1259217583079978202)**
 
 
 ### Project Breakdown:
+
+### Milestone 1:
+
+- Create a [MongoDB](mongodb.com) account.
+
+- Create an Express App and connect it to the MongoDB Atlas database inside a `server.js` file. You are expected to use an Environment Variable `(.env file)` to store sensitive informations like `PORT_NUMBER`, `MONGODB_URI` etc. Remember, you need to add the `CORS` and `express.json()` Middlewares.
+
+- Create a `models` folder and add a file named `flowerModel.js`. Next, add the flower `Schema` and `Model` inside the `flowerModel.js`.
+
+- Create a `routes` folder and add a `flowerRoutes.js` file. Use the Express Router (`const router = express.Router()`) to create flower routes inside the `flowerRoutes.js` file. To make you code clean and modular, remember to use Controller Functions.
+
+- Create  a `controllers` folder and add a `flowerControllers.js` file. Next, add the contoller functions for the various routes created in the `flowerRoutes.js` file.
+
+- Within the controller functions, add the necessary logic to `GET`, `POST` and `DELETE` flowers. NOTE: You will need to integrate a node.js package called `Multer` as a Middleware to the `POST` action to save the flower pictures to the backend. You will also need a Middleware to access the images from frontend later.
+
+- Use `POSTMAN` to test the `API endpoints`.
+
+- Troubleshoot if any error is encountered.
+
+### Milestone 2:
+
+
+
+
+
+
+
 
 1. **Create a GitHub repository**: Set up a new repository with an appropriate and descriptive name.
 2. **Set up a development branch**: Create a development branch and set it as the default branch on GitHub.
