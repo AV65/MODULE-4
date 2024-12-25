@@ -56,12 +56,43 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 
 - Within the controller functions, add the necessary logic to `GET`, `POST` and `DELETE` flowers. NOTE: You will need to integrate a node.js package called `Multer` as a Middleware to the `POST` action to save the flower pictures to the backend. You will also need a Middleware to access the images from frontend later.
 
-- Use `POSTMAN` to test the `API endpoints`.
+- Use `POSTMAN` to test the `API endpoints`. Remember to also check your databaase on Atlas accordingly.
 
 - Troubleshoot if any error is encountered.
 
 ### Milestone 2:
 
+- Use the same folder structure in Milestone 1 to create a Model, Schema, Route and Controller for Users (`userModel.js, userRoutes.js and userController.js`). To ensure proper authentication, you will need to use the `Validator`, `bcrypt` and `JWT` packages.
+
+- Use `POSTMAN` to test the `API endpoints`. Remember to also check your databaase on Atlas accordingly.
+
+- Troubleshoot if any error is encountered.
+
+NOTE: The userSchema should look similar to this:
+
+```javascript
+const userSchema = new Schema({
+    name: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    password: {
+        type: String,
+        required: true
+    },
+    cartData: {
+        type: Object,
+        default: {}
+    }
+}, {minimize: false})
+```
+
+The `cartData` is important to ensure that each user has a seperate for saving their items.
 
 
 
