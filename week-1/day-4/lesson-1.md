@@ -40,13 +40,13 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 - **[Flower Delivery Website - Mobile, Tablet & Desktop Version (Responsive)](https://www.figma.com/community/file/1259217583079978202)**
 
 
-### Milestone 1:
+## Milestone 1:
 
 - Create a [MongoDB](mongodb.com) account.
 
 - Create an Express App and connect it to the MongoDB Atlas database inside a `server.js` file. You are expected to use an Environment Variable `(.env file)` to store sensitive informations like `PORT_NUMBER`, `MONGODB_URI` etc. Remember, you need to add the `CORS` and `express.json()` Middlewares.
 
-- Create a `models` folder and add a file named `flowerModel.js`. Next, add the flower `Schema` and `Model` inside the `flowerModel.js`.
+- Create a `models` folder and add a file named `flowerModel.js`. Next, add the flower `Schema` and `Model` inside the `flowerModel.js`. HINT: Each flower should have a name, description, price and category.
 
 - Create a `routes` folder and add a `flowerRoutes.js` file. Use the Express Router (`const router = express.Router()`) to create flower routes inside the `flowerRoutes.js` file. To make you code clean and modular, remember to use Controller Functions.
 
@@ -58,7 +58,7 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 
 - Troubleshoot if any error is encountered.
 
-### Milestone 2:
+## Milestone 2:
 
 - Use the same folder structure in Milestone 1 to create a Model, Schema, Route and Controller for Users (`userModel.js, userRoutes.js and userController.js`). To ensure proper authentication, you will need to use the `Validator`, `bcrypt` and `JWT` packages.
 
@@ -87,6 +87,36 @@ const userSchema = new Schema({
 ```
 The `cartData` is important to ensure that each user has a seperate for saving their items.
 
+- If you would like to include Google OAuth, the Schema file should be as follows:
+
+``` javascript
+const userSchema = new Schema({
+    name: {
+        type: String,
+        required: true
+    },
+    email: {
+        type: String,
+        required: true,
+        unique: true
+    },
+    password: {
+        type: String,
+        required: function() {
+            return !this.googleId; // Password is required only if googleId is not present
+        }
+    },
+    googleId: {
+        type: String, // Stores the unique Google account ID for OAuth users
+        default: null
+    },
+    cartData: {
+        type: Object,
+        default: {}
+    }
+}, { minimize: false });
+```
+
 - You are advised to use `static methods` for signup and login. if you need a refresher, return to the [MERN Auth Tutorial](https://www.youtube.com/playlist?list=PL4cUxeGkcC9g8OhpOZxNdhXggFz2lOuCT).
 
 - Use `POSTMAN` to test the `Sign up and Login` actions. Remember to also check your databaase on Atlas accordingly.
@@ -94,28 +124,20 @@ The `cartData` is important to ensure that each user has a seperate for saving t
 - Troubleshoot if any error is encountered.
 
 
-### SUBMIT YOUR PROJECT:
+## SUBMIT YOUR PROJECT:
 
-When you have completed Milestone 2, create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
+### After completing Milestone 2, do the following:
 
-
-
-1. **Create a GitHub repository**: Set up a new repository with an appropriate and descriptive name.
-2. **Set up a development branch**: Create a development branch and set it as the default branch on GitHub.
-3. **Clone the repository**: Clone the repository to your local environment to start working.
-4. **Open the Figma design**: Review the Figma file provided for reference.
-5. **Scope of Implementation**: Implement both the mobile and desktop versions of the *Our services (1442)* and *Contact Us Page (1443)* using a mobile-first approach.
-6. **Develop the design from scratch**: Use your preferred IDE to implement the Figma design.
-7. **Commit frequently**: Make frequent commits to document your progress throughout the implementation.
-8. **Use HTML semantics**: Ensure to incorporate HTML semantic elements wherever possible for better code readability and accessibility.
-9. **Create a Loom video**: Once completed, record a video of at least 4 minutes using Loom, with your face visible as you share your screen. Provide a detailed explanation of each component used in your code and how they interconnect. Note that the code will not be reviewed if the video does not meet the minimum requirements.
-10. **Deploy the project**: Deploy your project on Render.com and ensure it is accessible.
-11. **Add a professional README**: Update the README file for the project, including the link to your Loom recording and the render deployment.
-12. **Submit your work**: Create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
-13. **Await code review**: Once submitted, await feedback on your code and make adjustments where necessary.
-14. **Merge approved code**: After receiving approval, merge your changes into the development branch.
+- **Create a Loom video**: Once completed, record a video of at least 4 minutes using Loom, with your face visible as you share your screen. Provide a detailed explanation of each component used in your code and how they interconnect. Note that the code will not be reviewed if the video does not meet the minimum requirements.
+- **Deploy the project**: Deploy your project on Render.com and ensure it is accessible via POSTMAN. If you need help deploying the backend folder of your application, watch this [VIDEO by GreatStack](https://www.youtube.com/watch?v=cVEOhgPziO8)
+- **Add a professional README**: Update the README file for the project, including the link to your Loom recording and the render deployment.
+- **Submit your work**: Create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
+- **Await code review**: Once submitted, await feedback on your code and make adjustments where necessary.
+- **Merge approved code**: After receiving approval, merge your changes into the development branch.
 
 *Remember, you have a MAXIMUM of 3 code reviews per project*
 
+### NOTE: You are not expected to implement the entire flower delivery website in Module 4. You only need to complete Milestone 1 & 2. The Milestone 3 & 4 will be completed in Module 5 of the curriculum
 
-### You're on your way to creating a stunning startup website! 🚀 Keep coding and exploring! 💻
+
+## You're on your way to creating a stunning E-Commerce website! 🚀 Keep coding and exploring! 💻
