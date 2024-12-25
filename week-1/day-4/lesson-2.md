@@ -1,4 +1,4 @@
-# Lesson 7 - OTP Verification and Forgot Password Implementation (OPTIONAL LESSON)
+# Lesson 2 - OTP Verification and Forgot Password Implementation (OPTIONAL LESSON)
 
 ## Learning Objectives
 
