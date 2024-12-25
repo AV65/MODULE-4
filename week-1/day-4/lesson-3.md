@@ -1,4 +1,4 @@
-# Lesson 3 - Introduction to Firebase
+# Lesson 3 - Introduction to Firebase (OPTIONAL LESSON)
 
 ---
 
