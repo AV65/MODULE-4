@@ -129,30 +129,3 @@ const userSchema = new Schema({
 
 
 ## You're on your way to creating a stunning E-Commerce website! 🚀 Keep coding and exploring! 💻
-
-
-
-
-
-
-
-
-
-
-## Milestone 1:
-
-- Create a [MongoDB](mongodb.com) account.
-
-- Create an Express App and connect it to the MongoDB Atlas database inside a `server.js` file. You are expected to use an Environment Variable `(.env file)` to store sensitive informations like `PORT_NUMBER`, `MONGODB_URI` etc. The `.env` file and the `node_modules` folder should be included in the `.gitingore` file so they are not pushed to GitHub. Remember, you need to add the `CORS` and `express.json()` Middlewares.
-
-- Create a `models` folder and add a file named `flowerModel.js`. Next, add the flower `Schema` and `Model` inside the `flowerModel.js`. HINT: Each flower should have a name, description, price and category.
-
-- Create a `routes` folder and add a `flowerRoutes.js` file. Use the Express Router (`const router = express.Router()`) to create flower routes inside the `flowerRoutes.js` file. To make you code clean and modular, remember to use Controller Functions.
-
-- Create  a `controllers` folder and add a `flowerControllers.js` file. Next, add the contoller functions for the various routes created in the `flowerRoutes.js` file.
-
-- Within the controller functions, add the necessary logic to `GET`, `POST` and `DELETE` flowers. NOTE: You will need to integrate a node.js package called `Multer` as a Middleware to the `POST` action to save the flower pictures to the backend. You will also need a Middleware to access the images from frontend later.
-
-- Use `POSTMAN` to test the `API endpoints`. Remember to also check your databaase on Atlas accordingly.
-
-- Troubleshoot if any error is encountered.
