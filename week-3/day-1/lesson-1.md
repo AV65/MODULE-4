@@ -68,7 +68,7 @@ const userSchema = new Schema({
     }
 }, {minimize: false})
 ```
-The `cartData` is important to ensure that each user has a seperate for saving their items.
+The `cartData` is important to ensure that each user has a seperate cart for saving their items.
 
 - If you would like to include Google OAuth, the Schema file should be as follows:
 
