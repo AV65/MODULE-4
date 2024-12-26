@@ -1,5 +1,5 @@
 
-# Project: Flower Delivery Website I (Backend API)
+# Project: Flower Delivery Website [Milestone 1]
 
 ## Sneak Peek: Build a Flower Delivery Website
 
@@ -44,7 +44,7 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 
 - Create a [MongoDB](mongodb.com) account.
 
-- Create an Express App and connect it to the MongoDB Atlas database inside a `server.js` file. You are expected to use an Environment Variable `(.env file)` to store sensitive informations like `PORT_NUMBER`, `MONGODB_URI` etc. Remember, you need to add the `CORS` and `express.json()` Middlewares.
+- Create an Express App and connect it to the MongoDB Atlas database inside a `server.js` file. You are expected to use an Environment Variable `(.env file)` to store sensitive informations like `PORT_NUMBER`, `MONGODB_URI` etc. The `.env` file and the `node_modules` folder should be included in the `.gitingore` file so they are not pushed to GitHub. Remember, you need to add the `CORS` and `express.json()` Middlewares.
 
 - Create a `models` folder and add a file named `flowerModel.js`. Next, add the flower `Schema` and `Model` inside the `flowerModel.js`. HINT: Each flower should have a name, description, price and category.
 
@@ -57,6 +57,33 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 - Use `POSTMAN` to test the `API endpoints`. Remember to also check your databaase on Atlas accordingly.
 
 - Troubleshoot if any error is encountered.
+
+
+## SUBMIT YOUR PROJECT:
+
+### After completing Milestone , do the following:
+
+- **Create a Loom video**: Once completed, record a video of at least 4 minutes using Loom, with your face visible as you share your screen. Provide a detailed explanation of each component used in your code and how they interconnect. Note that the code will not be reviewed if the video does not meet the minimum requirements.
+
+- **Deploy the project**: Deploy your project on Render.com and ensure it is accessible via POSTMAN. If you need help deploying the backend folder of your application, watch this [VIDEO by GreatStack](https://www.youtube.com/watch?v=cVEOhgPziO8). NOTE: To avoid deployment errors, `.env` and the `node_modules` should not be pushed to GitHub. This can be done by including them in the `.gitignore` file.
+
+- **Add a professional README**: Update the README file for the project, including the link to your Loom recording and the render deployment.
+
+- **Submit your work**: Create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
+
+- **Await code review**: Once submitted, await feedback on your code and make adjustments where necessary.
+
+- **Merge approved code**: After receiving approval, merge your changes into the development branch.
+
+*Remember, you have a MAXIMUM of 3 code reviews per project*
+
+### NOTE: In Module 4, you are only required to complete *Milestone 1* and *Milestone 2* of the Flower Delivery Website project. The *Milestone 3* and *Milestone 4* will be completed in Module 5 of the curriculum.
+
+
+## You're on your way to creating a stunning E-Commerce website! 🚀 Keep coding and exploring! 💻
+
+
+
 
 ## Milestone 2:
 
@@ -124,20 +151,3 @@ const userSchema = new Schema({
 - Troubleshoot if any error is encountered.
 
 
-## SUBMIT YOUR PROJECT:
-
-### After completing Milestone 2, do the following:
-
-- **Create a Loom video**: Once completed, record a video of at least 4 minutes using Loom, with your face visible as you share your screen. Provide a detailed explanation of each component used in your code and how they interconnect. Note that the code will not be reviewed if the video does not meet the minimum requirements.
-- **Deploy the project**: Deploy your project on Render.com and ensure it is accessible via POSTMAN. If you need help deploying the backend folder of your application, watch this [VIDEO by GreatStack](https://www.youtube.com/watch?v=cVEOhgPziO8)
-- **Add a professional README**: Update the README file for the project, including the link to your Loom recording and the render deployment.
-- **Submit your work**: Create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
-- **Await code review**: Once submitted, await feedback on your code and make adjustments where necessary.
-- **Merge approved code**: After receiving approval, merge your changes into the development branch.
-
-*Remember, you have a MAXIMUM of 3 code reviews per project*
-
-### NOTE: In Module 4, you are only required to complete *Milestone 1* and *Milestone 2* of the Flower Delivery Website project. The *Milestone 3* and *Milestone 4* will be completed in Module 5 of the curriculum.
-
-
-## You're on your way to creating a stunning E-Commerce website! 🚀 Keep coding and exploring! 💻
