@@ -61,7 +61,7 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 
 ## SUBMIT YOUR PROJECT:
 
-### After completing Milestone , do the following:
+### After completing Milestone 1, do the following:
 
 - **Create a Loom video**: Once completed, record a video of at least 4 minutes using Loom, with your face visible as you share your screen. Provide a detailed explanation of each component used in your code and how they interconnect. Note that the code will not be reviewed if the video does not meet the minimum requirements.
 
