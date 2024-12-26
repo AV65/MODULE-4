@@ -48,7 +48,7 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 
 - Create a `models` folder and add a file named `flowerModel.js`. Next, add the flower `Schema` and `Model` inside the `flowerModel.js`. HINT: Each flower should have a name, description, price and category.
 
-- Create a `routes` folder and add a `flowerRoutes.js` file. Use the Express Router (`const router = express.Router()`) to create flower routes inside the `flowerRoutes.js` file. To make you code clean and modular, remember to use Controller Functions.
+- Create a `routes` folder and add a `flowerRoutes.js` file. Use the Express Router (`const router = express.Router()`) to create flower routes inside the `flowerRoutes.js` file. To make you code clean and modular, remember to use `Controller Functions`.
 
 - Create  a `controllers` folder and add a `flowerControllers.js` file. Next, add the contoller functions for the various routes created in the `flowerRoutes.js` file.
 
