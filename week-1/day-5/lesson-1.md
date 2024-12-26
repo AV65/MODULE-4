@@ -1,5 +1,4 @@
-
-# Project: Flower Delivery Website [Milestone 1]
+# Project: Flower Delivery Website [Milestone 1] (Backend API)
 
 ## Sneak Peek: Build a Flower Delivery Website
 

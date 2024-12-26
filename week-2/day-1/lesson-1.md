@@ -1,3 +1,3 @@
-# Project: Startup Website I (Responsive)
+# Flower Delivery Website [Milestone 1] (Backend API)
 
-## 🚀 Day 1 has been reserved for project completion.
+## 🚀 Week 2 has been reserved for Milestone 1 completion.
