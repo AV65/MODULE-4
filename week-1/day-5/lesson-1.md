@@ -12,6 +12,7 @@
 - Learn how to create API end points.
 - Learn how to use POSTMAN to test API end points.
 - Implement JWT for user authentication.
+- Implement Google OAuth **(Optional project requirement)**
 - Create a Pull Request following best practices.
 
 ## Description
