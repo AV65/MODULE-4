@@ -234,7 +234,7 @@ app.listen(3000, () => {
 
 ### Video Tutorial 📹
 
-A middleware function is demonstrated in the [Express App Setup](https://www.youtube.com/watch?v=8DploTqLstE&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=2) video in the previous lesson. For a deeper understanding of middleware, you can watch this [Middleware](https://www.youtube.com/watch?v=8DploTqLstE&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=2) video up to **2 minutes and 24 seconds**.
+A middleware function is demonstrated in the [Express App Setup](https://www.youtube.com/watch?v=8DploTqLstE&list=PL4cUxeGkcC9iJ_KkrkBZWZRHVwnzLIoUE&index=2) video in the previous lesson. For a deeper understanding of middleware, you can watch this [Middleware](https://www.youtube.com/watch?v=_GJKAs7A0_4&list=PL4cUxeGkcC9jsz4LDYc6kv3ymONOKxwBU&index=8) video up to **2 minutes and 24 seconds**.
 
 ---
 
