@@ -67,7 +67,7 @@ We have provided a Figma design template for your Flower Delivery website. Pleas
 
 - **Deploy the project**: Deploy your project on Render.com and ensure it is accessible via POSTMAN. If you need help deploying the backend folder of your application, watch this [VIDEO by GreatStack](https://www.youtube.com/watch?v=cVEOhgPziO8). NOTE: To avoid deployment errors, `.env` and the `node_modules` should not be pushed to GitHub. This can be done by including them in the `.gitignore` file.
 
-- **Add a professional README**: Update the README file for the project, including the link to your Loom recording and the render deployment.
+- **Add a professional README**: Update the README file for the project, including the link to your Loom recording and the render deployment. You should also add the links to the various endpoints. E.g `xyz.onrender.com/api/` For `GET` endpoint.
 
 - **Submit your work**: Create a Pull Request with professional title and description. Submit the project using this [LINK](https://elevatehercohort.com.ng/submission/).
 
