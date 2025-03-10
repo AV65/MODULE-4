@@ -37,7 +37,7 @@ This project equips students with practical full-stack development skills and sh
 
 We have provided a Figma design template for your Flower Delivery website. Please follow this design precisely to ensure consistency and accuracy. 
 
-- **[Flower Delivery Website - Mobile, Tablet & Desktop Version (Responsive)](https://www.figma.com/community/file/1259217583079978202)**
+- **[Flower Delivery Website - Mobile, Tablet & Desktop Version (Responsive)](https://www.figma.com/design/paD4D5kqvB8PuaJkIIVCob/eCommerce---Flower-Delivery-website-%7C-UI-%26-UX-%7C-Ui-kit-%7C-Template-(Community)?node-id=171-526&p=f&t=uyDve9AGs9VcMUhh-0)**
 
 
 ## Milestone 1:
